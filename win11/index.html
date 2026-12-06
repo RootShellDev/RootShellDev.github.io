@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 Pro RSD Edition – RootShellDev</title>
+<meta name="description" content="Schlankes Windows 11 Pro für Entwickler: ohne Bloatware, mit automatischer Programmauswahl und eigenem Icon-Design. Bausatz von RootShellDev.">
+<meta property="og:title" content="Windows 11 Pro RSD Edition">
+<meta property="og:description" content="Schlankes Windows 11 Pro für Entwickler – ohne Bloatware, im RootShellDev-Design.">
+<meta property="og:image" content="assets/img/04-terminal-vscode.webp">
+<meta name="theme-color" content="#0F0A1F">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(assets/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+:root{--void:#0F0A1F;--base:#120C26;--deep:#1E1442;--surf:#2E195C;--line:#2F2260;--violet:#7C5CE0;--lav:#A78BFA;--mint:#34D399;--text:#F4F0FF;--muted:#B4A8DC;--dim:#7D70AD;
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--text);font:400 clamp(1rem,.96rem + .2vw,1.0625rem)/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[data-lang=de] [lang=en],html[data-lang=en] [lang=de]{display:none}
+a{color:var(--lav);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#D4C6FF}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.cursor{color:var(--mint)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,10,31,.78);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(124,92,224,.22)}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand img{width:32px;height:32px}
+.links{display:flex;gap:1.4rem;margin-left:auto;font-size:.92rem}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--text)}
+.lang{display:flex;gap:.25rem;border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.lang button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:999px;font:600 .78rem var(--mono);color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--surf);color:var(--text)}
+.lang svg{width:18px;height:12px;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.25rem;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--violet);color:#fff}.btn-primary:hover{background:#8B6CF6;color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(46,25,92,.35)}.btn-ghost:hover{border-color:var(--lav);color:var(--text)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:.5rem .9rem;font-size:.88rem}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0;background:url(assets/img/hero.webp) 70% center/cover no-repeat}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--void) 18%,rgba(15,10,31,.82) 48%,rgba(15,10,31,.15) 100%),linear-gradient(0deg,var(--void),transparent 30%)}
+.hero .wrap{position:relative;padding:clamp(4.5rem,10vw,8.5rem) 0 clamp(4rem,8vw,6.5rem)}
+.eyebrow{font:700 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(2.4rem,1.6rem + 4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:.9rem 0 1.2rem;max-width:12ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,#C4B5FD,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.08rem,1rem + .4vw,1.3rem);color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.2rem;padding:0;list-style:none}
+.chips li{font:500 .8rem var(--mono);color:var(--muted);border:1px solid var(--line);background:rgba(18,12,38,.6);border-radius:999px;padding:.35rem .8rem}
+.chips li:before{content:"#_ ";color:var(--mint)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:2rem 1.5rem;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font:700 clamp(1.8rem,1.4rem + 1.5vw,2.6rem) var(--mono);letter-spacing:-.03em}
+.stat b span{color:var(--mint)}
+.stat small{color:var(--muted);font-size:.9rem}
+/* sections */
+section{padding:clamp(4rem,8vw,6.5rem) 0;border-bottom:1px solid rgba(47,34,96,.6)}
+.kicker{font:700 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+h2{font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);line-height:1.1;letter-spacing:-.025em;margin:.6rem 0 1rem;font-weight:800;max-width:22ch}
+.sub{color:var(--muted);max-width:40rem;margin:0 0 2.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.card{background:linear-gradient(180deg,rgba(46,25,92,.28),rgba(18,12,38,.6));border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.card h3{margin:.9rem 0 .4rem;font-size:1.1rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.hexi{width:44px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--surf);color:var(--mint)}
+.hexi svg{width:22px;height:22px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.shot{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--base)}
+.shot img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.02)}
+.shot figcaption{padding:.85rem 1.1rem;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--text);font-weight:600}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:16px;padding:1.6rem;background:rgba(18,12,38,.55)}
+.steps li:before{content:"0" counter(s);font:700 .85rem var(--mono);color:var(--mint);display:block;margin-bottom:.8rem}
+.steps h3{margin:0 0 .4rem;font-size:1.08rem}.steps p{margin:0;color:var(--muted);font-size:.95rem}
+code,.kbd{font:500 .85em var(--mono);background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;color:#D9D0F5}
+.term{margin-top:1.4rem;border:1px solid var(--line);border-radius:14px;background:var(--base);overflow:hidden}
+.term-bar{display:flex;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--surf)}
+.term pre{margin:0;padding:1.1rem 1.2rem;font:500 .88rem/1.7 var(--mono);color:#D9D0F5;overflow-x:auto}
+.term .p{color:var(--lav)}.term .ok{color:var(--mint)}.term .dim{color:var(--dim)}
+/* programs */
+.cats{columns:3 300px;column-gap:1rem}
+.cat{break-inside:avoid;margin:0 0 1rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(18,12,38,.55)}
+.cat h3{margin:0 0 .7rem;font:700 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lav)}
+.cat ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.cat li{display:flex;align-items:center;gap:.6rem;font-size:.93rem;color:var(--muted)}
+.cat li.rec{color:var(--text)}
+.cat li.rec:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);margin-left:auto;flex:none}
+.legend{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.9rem;margin:-1.6rem 0 1.8rem}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cmp ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.cmp li{display:flex;gap:.6rem;align-items:baseline;color:var(--muted);font-size:.95rem}
+.cmp li:before{font:700 .9rem var(--mono);flex:none}
+.cmp .out li:before{content:"✕";color:#FF8FA8}
+.cmp .in li:before{content:"✓";color:var(--mint)}
+.cmp h3{margin:0 0 1rem;font-size:1.05rem}
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:12px;background:rgba(18,12,38,.55)}
+summary{cursor:pointer;list-style:none;padding:1.05rem 1.3rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:700 1.1rem var(--mono);color:var(--lav);transition:transform .25s var(--ease)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0;padding:0 1.3rem 1.2rem;color:var(--muted)}
+/* download */
+.dl{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:start}
+.dl-card{border:1px solid var(--violet);border-radius:18px;padding:2rem;background:radial-gradient(120% 120% at 0 0,rgba(124,92,224,.28),rgba(18,12,38,.85) 60%)}
+.dl-card h3{margin:0 0 .2rem;font-size:1.35rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;margin:1.4rem 0;font-size:.88rem}
+.meta dt{color:var(--dim)}.meta dd{margin:0;font-family:var(--mono);color:#D9D0F5;word-break:break-all}
+.note{border-left:3px solid var(--mint);background:rgba(52,211,153,.06);padding:1rem 1.2rem;border-radius:0 12px 12px 0;color:var(--muted);font-size:.93rem}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.req li{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;background:rgba(18,12,38,.55);font-size:.93rem;color:var(--muted)}
+.req b{color:var(--text);display:block;font-weight:600}
+footer{padding:2.5rem 0 3rem;color:var(--dim);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center}
+footer nav{display:flex;gap:1.2rem;margin-left:auto}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media (max-width:960px){.links{display:none}.grid3,.steps{grid-template-columns:1fr}.dl,.cmp,.gallery{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.nav .btn{display:none}.hero-bg:after{background:linear-gradient(0deg,var(--void) 10%,rgba(15,10,31,.86) 60%,rgba(15,10,31,.6))}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="assets/img/logo.png" alt="" width="32" height="32"><span>RootShellDev</span></a>
+    <nav class="links" aria-label="Seitennavigation">
+      <a href="#features"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
+      <a href="#screens">Screenshots</a>
+      <a href="#anleitung"><span lang="de">Anleitung</span><span lang="en">Guide</span></a>
+      <a href="#programme"><span lang="de">Programme</span><span lang="en">Software</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true"><svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>DE</button>
+      <button type="button" data-set="en" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+    </div>
+    <a class="btn btn-primary" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-bg" role="img" aria-label="RootShellDev Wallpaper"></div>
+  <div class="wrap">
+    <div class="eyebrow">#_ RootShellDev · Version 1.0</div>
+    <h1>Windows 11 Pro <em>RSD Edition</em></h1>
+    <p class="lead"><span lang="de">Ein schlankes, schnelles Windows 11 Pro für Entwickler. Ohne Bloatware, mit Programmauswahl bei der Installation und einem eigenen Icon-Design für jedes Programm.</span><span lang="en">A lean, fast Windows 11 Pro for developers. No bloatware, software selection during setup and a custom icon design for every app.</span></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span lang="de">Bausatz herunterladen</span><span lang="en">Download kit</span></a>
+      <a class="btn btn-ghost" href="https://github.com/RootShellDev/win11pro-rsd"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+    </div>
+    <ul class="chips">
+      <li><span lang="de">Nur Edition Pro</span><span lang="en">Pro edition only</span></li><li><span lang="de">Ohne Bloatware</span><span lang="en">No bloatware</span></li><li>56 <span lang="de">Programme zur Auswahl</span><span lang="en">apps to choose from</span></li><li><span lang="de">80 eigene Icons</span><span lang="en">80 custom icons</span></li><li><span lang="de">PC &amp; Laptop</span><span lang="en">PC &amp; laptop</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap stats" aria-label="Kennzahlen">
+  <div class="stat"><b>37<span>_</span></b><small><span lang="de">vorinstallierte Apps entfernt</span><span lang="en">preinstalled apps removed</span></small></div>
+  <div class="stat"><b>26<span>_</span></b><small><span lang="de">Dienste abgeschaltet oder gedrosselt</span><span lang="en">services disabled or throttled</span></small></div>
+  <div class="stat"><b>56<span>_</span></b><small><span lang="de">Programme, 33 vorausgewählt</span><span lang="en">apps, 33 preselected</span></small></div>
+  <div class="stat"><b>1<span>_</span></b><small><span lang="de">Doppelklick bis zur eigenen ISO</span><span lang="en">double-click to your own ISO</span></small></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Funktionen</span><span lang="en">Features</span></div>
+    <h2><span lang="de">Alles, was Entwickler brauchen. Nichts, was stört.</span><span lang="en">Everything developers need. Nothing in the way.</span></h2>
+    <p class="sub"><span lang="de">Die RSD Edition baut aus deiner offiziellen Windows-11-ISO ein eigenes Installationsmedium: nur Pro, aufgeräumt, vorkonfiguriert und im RootShellDev-Design.</span><span lang="en">The RSD Edition turns your official Windows 11 ISO into your own install media: Pro only, cleaned up, preconfigured and in RootShellDev design.</span></p>
+    <div class="grid3">
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><h3><span lang="de">Ohne Bloatware</span><span lang="en">No bloatware</span></h3><p><span lang="de">Copilot, Recall, Widgets, Teams, OneDrive, Xbox, Werbe-Apps und Bing-Suche sind entfernt – schon im Abbild, nicht erst nachträglich.</span><span lang="en">Copilot, Recall, Widgets, Teams, OneDrive, Xbox, ad apps and Bing search are removed – right in the image, not afterwards.</span></p></article>
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3><span lang="de">Schnell und leise</span><span lang="en">Fast and quiet</span></h3><p><span lang="de">Telemetrie, Hintergrund-Apps und unnötige Dienste sind abgeschaltet. Desktop-PCs bekommen den Energieplan „Höchstleistung“, Laptops bleiben akkuschonend.</span><span lang="en">Telemetry, background apps and needless services are off. Desktops get the high-performance power plan, laptops stay battery-friendly.</span></p></article>
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m8 10 3 2-3 2m5 0h3"/></svg></div><h3><span lang="de">Fertig für Entwickler</span><span lang="en">Developer-ready</span></h3><p><span lang="de">Entwicklermodus, lange Pfade, sudo, sichtbare Dateiendungen, klassisches Kontextmenü, WSL2 und Docker – direkt nach der Installation.</span><span lang="en">Developer mode, long paths, sudo, visible file extensions, classic context menu, WSL2 and Docker – right after setup.</span></p></article>
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 3.5h7m-3.5-3.5v7"/></svg></div><h3><span lang="de">Programme nach Wahl</span><span lang="en">Apps of your choice</span></h3><p><span lang="de">Bei der ersten Anmeldung wählst du aus 56 Programmen – mit Voreinstellungen Minimal, Empfohlen und Alles. Installiert wird immer die aktuelle Version.</span><span lang="en">At first sign-in you pick from 56 apps – with Minimal, Recommended and All presets. Always the latest version.</span></p></article>
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M9 12h6" stroke-linecap="round"/></svg></div><h3><span lang="de">Eigenes Icon-Design</span><span lang="en">Custom icon design</span></h3><p><span lang="de">80 Icons im Hex-Stil für Ordner, Laufwerke und Programme. Der Icon Guard setzt sie nach jedem Programm-Update automatisch neu.</span><span lang="en">80 hex-style icons for folders, drives and apps. Icon Guard re-applies them automatically after every app update.</span></p></article>
+      <article class="card reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></div><h3><span lang="de">Durchgängiges Design</span><span lang="en">Consistent design</span></h3><p><span lang="de">Wallpaper, Sperrbildschirm, transparente Taskleiste, Windows Terminal, VS Code und Prompt – alles im violetten RootShellDev-Look.</span><span lang="en">Wallpaper, lock screen, transparent taskbar, Windows Terminal, VS Code and prompt – all in the violet RootShellDev look.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="kicker">Screenshots</div>
+    <h2><span lang="de">So sieht die RSD Edition aus</span><span lang="en">What the RSD Edition looks like</span></h2>
+    <p class="sub"><span lang="de">Vorschau der Einrichtung und des fertigen Systems.</span><span lang="en">Preview of the setup and the finished system.</span></p>
+    <div class="gallery">
+      <figure class="shot reveal"><a href="assets/img/01-programmauswahl.webp"><img src="assets/img/01-programmauswahl.webp" width="1600" height="1000" loading="lazy" alt="Auswahlfenster für Programme" data-alt-de="Auswahlfenster für Programme" data-alt-en="Software selection window"></a><figcaption><b><span lang="de">Programmauswahl</span><span lang="en">Software selection</span></b> – <span lang="de">erscheint nach der ersten Anmeldung</span><span lang="en">appears after first sign-in</span></figcaption></figure>
+      <figure class="shot reveal"><a href="assets/img/02-einrichtung.webp"><img src="assets/img/02-einrichtung.webp" width="1600" height="1000" loading="lazy" alt="Automatische Einrichtung im Konsolenfenster" data-alt-de="Automatische Einrichtung im Konsolenfenster" data-alt-en="Automatic setup in the console window"></a><figcaption><b><span lang="de">Einrichtung</span><span lang="en">Setup</span></b> – <span lang="de">läuft automatisch durch</span><span lang="en">runs fully automatic</span></figcaption></figure>
+      <figure class="shot reveal"><a href="assets/img/03-startmenue.webp"><img src="assets/img/03-startmenue.webp" width="1600" height="1000" loading="lazy" alt="Startmenü mit RootShellDev-Icons" data-alt-de="Startmenü mit RootShellDev-Icons" data-alt-en="Start menu with RootShellDev icons"></a><figcaption><b><span lang="de">Startmenü</span><span lang="en">Start menu</span></b> – <span lang="de">jedes Programm mit eigenem Icon</span><span lang="en">every app with its own icon</span></figcaption></figure>
+      <figure class="shot reveal"><a href="assets/img/04-terminal-vscode.webp"><img src="assets/img/04-terminal-vscode.webp" width="1600" height="1000" loading="lazy" alt="Windows Terminal und VS Code im RootShellDev-Theme" data-alt-de="Windows Terminal und VS Code im RootShellDev-Theme" data-alt-en="Windows Terminal and VS Code in RootShellDev theme"></a><figcaption><b>Terminal &amp; VS Code</b> – <span lang="de">Farbschema und Prompt inklusive</span><span lang="en">color scheme and prompt included</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="anleitung">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Anleitung</span><span lang="en">Guide</span></div>
+    <h2><span lang="de">In drei Schritten zur eigenen ISO</span><span lang="en">Your own ISO in three steps</span></h2>
+    <p class="sub"><span lang="de">Du brauchst nur die offizielle Windows-11-ISO von Microsoft und den Bausatz.</span><span lang="en">All you need is the official Windows 11 ISO from Microsoft and the kit.</span></p>
+    <ol class="steps">
+      <li class="reveal"><h3><span lang="de">Windows-ISO laden</span><span lang="en">Get the Windows ISO</span></h3><p><span lang="de">Auf <a href="https://www.microsoft.com/de-de/software-download/windows11" rel="noopener">microsoft.com</a> die „Windows 11 (Multi-Edition ISO)“ in deiner Sprache herunterladen.</span><span lang="en">Download “Windows 11 (multi-edition ISO)” in your language from <a href="https://www.microsoft.com/software-download/windows11" rel="noopener">microsoft.com</a>.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Bausatz starten</span><span lang="en">Run the kit</span></h3><p><span lang="de">Bausatz entpacken, die ISO in den Ordner legen und <code>Build-ISO.cmd</code> doppelklicken. Nach 20–40 Minuten liegt <code>win11prorsd.edition.iso</code> bereit.</span><span lang="en">Unzip the kit, drop the ISO into the folder and double-click <code>Build-ISO.cmd</code>. After 20–40 minutes <code>win11prorsd.edition.iso</code> is ready.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Mit <a href="https://rufus.ie" rel="noopener">Rufus</a> auf einen USB-Stick schreiben, davon starten, Programme wählen – fertig.</span><span lang="en">Write it to a USB drive with <a href="https://rufus.ie" rel="noopener">Rufus</a>, boot from it, pick your apps – done.</span></p></li>
+    </ol>
+    <div class="term reveal" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="p">  #_ RootShellDev Windows 11 Pro Dev Edition - ISO-Builder</span>
+<span class="dim">     Gefunden: Windows11_Client_x64_de-de.iso</span>
+<span class="p">  #_ Edition Pro auswählen</span>
+<span class="dim">     Index 6: Windows 11 Pro</span>
+<span class="p">  #_ Bloatware offline entfernen</span>
+<span class="dim">     - Microsoft.Copilot  - Microsoft.BingNews  - MSTeams  - Clipchamp.Clipchamp …</span>
+<span class="p">  #_ RootShellDev-Paket ins Abbild</span>
+<span class="ok">  Fertig: win11prorsd.edition.iso (5,4 GB)</span></pre></div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Programme</span><span lang="en">Software</span></div>
+    <h2><span lang="de">56 Programme. Du entscheidest.</span><span lang="en">56 apps. Your call.</span></h2>
+    <p class="sub"><span lang="de">Alle Programme werden über winget in der aktuellen Version installiert und bekommen automatisch ein RootShellDev-Icon.</span><span lang="en">Every app is installed in its latest version via winget and automatically gets a RootShellDev icon.</span></p>
+    <p class="legend"><i></i><span lang="de">in der Voreinstellung „Empfohlen“ enthalten</span><span lang="en">included in the “Recommended” preset</span></p>
+    <div class="cats"><div class="cat"><h3><span lang="de">Basis</span><span lang="en">Essentials</span></h3><ul><li class="rec"><img src="assets/icons/app-vscode.png" alt="" width="28" height="28"><span>Visual Studio Code</span></li><li class="rec"><img src="assets/icons/app-git.png" alt="" width="28" height="28"><span>Git</span></li><li class="rec"><img src="assets/icons/app-github-desktop.png" alt="" width="28" height="28"><span>GitHub Desktop</span></li><li class="rec"><img src="assets/icons/app-gh.png" alt="" width="28" height="28"><span>GitHub CLI</span></li><li class="rec"><img src="assets/icons/app-powershell.png" alt="" width="28" height="28"><span>PowerShell 7</span></li><li class="rec"><img src="assets/icons/terminal.png" alt="" width="28" height="28"><span>Windows Terminal</span></li><li class="rec"><img src="assets/icons/app-7zip.png" alt="" width="28" height="28"><span>7-Zip</span></li><li class="rec"><img src="assets/icons/app-ohmyposh.png" alt="" width="28" height="28"><span>Oh My Posh + Nerd Font</span></li></ul></div><div class="cat"><h3><span lang="de">Browser &amp; Privatsphäre</span><span lang="en">Browser & Privacy</span></h3><ul><li class="rec"><img src="assets/icons/app-firefox.png" alt="" width="28" height="28"><span>Firefox</span></li><li class="rec"><img src="assets/icons/app-mullvad-browser.png" alt="" width="28" height="28"><span>Mullvad Browser</span></li><li class="rec"><img src="assets/icons/app-mullvad-vpn.png" alt="" width="28" height="28"><span>Mullvad VPN</span></li><li class="rec"><img src="assets/icons/app-keepassxc.png" alt="" width="28" height="28"><span>KeePassXC</span></li></ul></div><div class="cat"><h3><span lang="de">Web / JavaScript</span><span lang="en">Web / JavaScript</span></h3><ul><li class="rec"><img src="assets/icons/app-nodejs.png" alt="" width="28" height="28"><span>Node.js LTS</span></li><li class="rec"><img src="assets/icons/app-pnpm.png" alt="" width="28" height="28"><span>pnpm</span></li><li class="rec"><img src="assets/icons/app-bun.png" alt="" width="28" height="28"><span>Bun</span></li><li class=""><img src="assets/icons/app-deno.png" alt="" width="28" height="28"><span>Deno</span></li></ul></div><div class="cat"><h3><span lang="de">Rust + Tauri</span><span lang="en">Rust + Tauri</span></h3><ul><li class="rec"><img src="assets/icons/app-rust.png" alt="" width="28" height="28"><span>Rust (rustup)</span></li><li class="rec"><img src="assets/icons/app-buildtools.png" alt="" width="28" height="28"><span>VS Build Tools 2022</span></li><li class="rec"><img src="assets/icons/app-webview2.png" alt="" width="28" height="28"><span>WebView2 Runtime</span></li></ul></div><div class="cat"><h3><span lang="de">Weitere Sprachen</span><span lang="en">More Languages</span></h3><ul><li class="rec"><img src="assets/icons/app-python.png" alt="" width="28" height="28"><span>Python 3.13</span></li><li class=""><img src="assets/icons/app-go.png" alt="" width="28" height="28"><span>Go</span></li><li class=""><img src="assets/icons/app-jdk.png" alt="" width="28" height="28"><span>Java JDK 21</span></li><li class=""><img src="assets/icons/app-dotnet.png" alt="" width="28" height="28"><span>.NET SDK 8</span></li></ul></div><div class="cat"><h3><span lang="de">Container &amp; Virtualisierung</span><span lang="en">Containers & Virtualization</span></h3><ul><li class="rec"><img src="assets/icons/app-wsl.png" alt="" width="28" height="28"><span>WSL2 + Ubuntu</span></li><li class="rec"><img src="assets/icons/app-docker.png" alt="" width="28" height="28"><span>Docker Desktop</span></li><li class="rec"><img src="assets/icons/app-sandbox.png" alt="" width="28" height="28"><span>Windows Sandbox</span></li><li class=""><img src="assets/icons/app-hyperv.png" alt="" width="28" height="28"><span>Hyper-V</span></li></ul></div><div class="cat"><h3><span lang="de">Editoren &amp; IDEs</span><span lang="en">Editors & IDEs</span></h3><ul><li class=""><img src="assets/icons/app-jetbrains.png" alt="" width="28" height="28"><span>JetBrains Toolbox</span></li><li class="rec"><img src="assets/icons/app-notepadpp.png" alt="" width="28" height="28"><span>Notepad++</span></li><li class=""><img src="assets/icons/app-vscodium.png" alt="" width="28" height="28"><span>VSCodium</span></li><li class=""><img src="assets/icons/app-neovim.png" alt="" width="28" height="28"><span>Neovim</span></li></ul></div><div class="cat"><h3><span lang="de">Kommandozeile</span><span lang="en">Command Line</span></h3><ul><li class="rec"><img src="assets/icons/app-ripgrep.png" alt="" width="28" height="28"><span>ripgrep</span></li><li class="rec"><img src="assets/icons/app-fzf.png" alt="" width="28" height="28"><span>fzf</span></li><li class="rec"><img src="assets/icons/app-jq.png" alt="" width="28" height="28"><span>jq</span></li></ul></div><div class="cat"><h3><span lang="de">Datenbanken &amp; APIs</span><span lang="en">Databases & APIs</span></h3><ul><li class=""><img src="assets/icons/app-dbeaver.png" alt="" width="28" height="28"><span>DBeaver</span></li><li class=""><img src="assets/icons/app-bruno.png" alt="" width="28" height="28"><span>Bruno</span></li></ul></div><div class="cat"><h3><span lang="de">System-Werkzeuge</span><span lang="en">System Tools</span></h3><ul><li class="rec"><img src="assets/icons/app-powertoys.png" alt="" width="28" height="28"><span>PowerToys</span></li><li class="rec"><img src="assets/icons/app-translucenttb.png" alt="" width="28" height="28"><span>TranslucentTB</span></li><li class="rec"><img src="assets/icons/app-everything.png" alt="" width="28" height="28"><span>Everything</span></li><li class=""><img src="assets/icons/app-winmerge.png" alt="" width="28" height="28"><span>WinMerge</span></li><li class=""><img src="assets/icons/app-hxd.png" alt="" width="28" height="28"><span>HxD</span></li><li class=""><img src="assets/icons/app-wireshark.png" alt="" width="28" height="28"><span>Wireshark</span></li></ul></div><div class="cat"><h3><span lang="de">Grafik &amp; Medien</span><span lang="en">Graphics & Media</span></h3><ul><li class="rec"><img src="assets/icons/app-vlc.png" alt="" width="28" height="28"><span>VLC</span></li><li class=""><img src="assets/icons/app-ffmpeg.png" alt="" width="28" height="28"><span>FFmpeg</span></li><li class=""><img src="assets/icons/app-inkscape.png" alt="" width="28" height="28"><span>Inkscape</span></li><li class=""><img src="assets/icons/app-blender.png" alt="" width="28" height="28"><span>Blender</span></li><li class=""><img src="assets/icons/app-obs.png" alt="" width="28" height="28"><span>OBS Studio</span></li><li class=""><img src="assets/icons/app-sharex.png" alt="" width="28" height="28"><span>ShareX</span></li></ul></div><div class="cat"><h3><span lang="de">KI-Assistenten</span><span lang="en">AI Assistants</span></h3><ul><li class="rec"><img src="assets/icons/app-claude.png" alt="" width="28" height="28"><span>Claude</span></li><li class="rec"><img src="assets/icons/app-chatgpt.png" alt="" width="28" height="28"><span>ChatGPT</span></li></ul></div><div class="cat"><h3><span lang="de">Kommunikation</span><span lang="en">Communication</span></h3><ul><li class=""><img src="assets/icons/app-signal.png" alt="" width="28" height="28"><span>Signal</span></li><li class=""><img src="assets/icons/app-thunderbird.png" alt="" width="28" height="28"><span>Thunderbird</span></li><li class="rec"><img src="assets/icons/app-discord.png" alt="" width="28" height="28"><span>Discord</span></li></ul></div><div class="cat"><h3><span lang="de">RootShellDev</span><span lang="en">RootShellDev</span></h3><ul><li class=""><img src="assets/icons/app-donkload.png" alt="" width="28" height="28"><span>Donkload</span></li><li class=""><img src="assets/icons/app-shellscrub.png" alt="" width="28" height="28"><span>ShellScrub</span></li><li class=""><img src="assets/icons/app-tessera.png" alt="" width="28" height="28"><span>Tessera</span></li></ul></div></div>
+  </div>
+</section>
+
+<section id="vergleich">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Aufgeräumt</span><span lang="en">Cleaned up</span></div>
+    <h2><span lang="de">Was rausfliegt – und was bleibt</span><span lang="en">What goes – and what stays</span></h2>
+    <div class="cmp">
+      <div class="card"><h3><span lang="de">Entfernt oder abgeschaltet</span><span lang="en">Removed or disabled</span></h3><ul class="out">
+        <li>Copilot, Recall, Widgets &amp; News</li><li>Teams, Outlook (neu), OneDrive</li><li><span lang="de">Xbox-Apps, Game Bar, Smartphone-Link</span><span lang="en">Xbox apps, Game Bar, Phone Link</span></li><li><span lang="de">Clipchamp, Solitaire, To Do, Karten, Wetter</span><span lang="en">Clipchamp, Solitaire, To Do, Maps, Weather</span></li><li><span lang="de">Telemetrie-Dienste und -Aufgaben</span><span lang="en">Telemetry services and tasks</span></li><li><span lang="de">Bing im Startmenü, Werbe-ID, Vorschläge</span><span lang="en">Bing in Start, advertising ID, suggestions</span></li><li><span lang="de">Edge-Hintergrundprozesse, Schnellstart</span><span lang="en">Edge background processes, fast startup</span></li></ul></div>
+      <div class="card"><h3><span lang="de">Bleibt erhalten</span><span lang="en">Kept</span></h3><ul class="in">
+        <li><span lang="de">Alle Treiber und Windows Update</span><span lang="en">All drivers and Windows Update</span></li><li>Microsoft Defender</li><li>Microsoft Store</li><li><span lang="de">Rechner, Fotos, Paint, Editor, Snipping Tool</span><span lang="en">Calculator, Photos, Paint, Notepad, Snipping Tool</span></li><li><span lang="de">Kamera und Medienwiedergabe</span><span lang="en">Camera and Media Player</span></li><li><span lang="de">WebView2 (nötig für Tauri-Apps)</span><span lang="en">WebView2 (needed for Tauri apps)</span></li><li><span lang="de">Hyper-V und Windows Sandbox (optional)</span><span lang="en">Hyper-V and Windows Sandbox (optional)</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="kicker">Download</div>
+    <h2><span lang="de">Bausatz herunterladen</span><span lang="en">Download the kit</span></h2>
+    <div class="dl">
+      <div class="dl-card">
+        <h3><span lang="de">Windows 11 Pro RSD Edition – Bausatz</span><span lang="en">Windows 11 Pro RSD Edition – Kit</span></h3>
+        <p style="margin:0;color:var(--muted)"><span lang="de">Skripte, Antwortdatei, Icons, Design, Programmliste und Anleitung.</span><span lang="en">Scripts, answer file, icons, design, software list and guide.</span></p>
+        <dl class="meta">
+          <dt><span lang="de">Datei</span><span lang="en">File</span></dt><dd>win11prorsd-edition-bausatz-1.0.zip</dd>
+          <dt><span lang="de">Größe</span><span lang="en">Size</span></dt><dd>7,0 MB</dd>
+          <dt>Version</dt><dd>1.0 · <span lang="de">Dezember 2026</span><span lang="en">December 2026</span></dd>
+          <dt>SHA-256</dt><dd>cb9ace67494183fa21957ab7395272d05f1f6032d471322ea3c6ccc1fd5c0735</dd>
+        </dl>
+        <a class="btn btn-primary" href="https://github.com/RootShellDev/win11pro-rsd/releases/latest/download/win11prorsd-edition-bausatz-1.0.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span lang="de">Bausatz herunterladen</span><span lang="en">Download kit</span></a>
+        <p class="note" style="margin:1.4rem 0 0"><span lang="de">Die Windows-ISO selbst lädst du bei Microsoft. Die daraus gebaute ISO ist für deinen eigenen Gebrauch bestimmt und darf nicht weiterverbreitet werden.</span><span lang="en">You get the Windows ISO itself from Microsoft. The ISO you build from it is for your own use and must not be redistributed.</span></p>
+      </div>
+      <ul class="req">
+        <li><b><span lang="de">Zum Bauen</span><span lang="en">To build</span></b><span lang="de">Windows 10 oder 11, Administratorrechte, ca. 25 GB frei</span><span lang="en">Windows 10 or 11, admin rights, about 25 GB free</span></li>
+        <li><b><span lang="de">Zum Installieren</span><span lang="en">To install</span></b><span lang="de">PC oder Laptop mit TPM 2.0 und Secure Boot</span><span lang="en">PC or laptop with TPM 2.0 and Secure Boot</span></li>
+        <li><b>Internet</b><span lang="de">bei der ersten Anmeldung, für die Programme</span><span lang="en">at first sign-in, for the apps</span></li>
+        <li><b><span lang="de">Lizenz</span><span lang="en">License</span></b><span lang="de">gültige Windows-11-Pro-Lizenz (digital oder Schlüssel)</span><span lang="en">valid Windows 11 Pro license (digital or key)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2><span lang="de">Häufige Fragen</span><span lang="en">Frequently asked</span></h2>
+    <div class="faq">
+      <details><summary><span lang="de">Warum gibt es keine fertige ISO zum Download?</span><span lang="en">Why is there no ready-made ISO?</span></summary><p><span lang="de">Eine Windows-ISO enthält Software von Microsoft, die nicht verändert weiterverbreitet werden darf. Mit dem Bausatz baust du dir deine eigene ISO aus dem offiziellen Original – das Ergebnis ist identisch.</span><span lang="en">A Windows ISO contains Microsoft software that may not be redistributed in modified form. The kit builds your own ISO from the official original – the result is identical.</span></p></details>
+      <details><summary><span lang="de">Funktioniert das auf Laptops?</span><span lang="en">Does it work on laptops?</span></summary><p><span lang="de">Ja. Es werden keine Treiber entfernt, Windows Update liefert Treiber wie gewohnt. Auf Laptops bleibt der Energieplan „Ausbalanciert“.</span><span lang="en">Yes. No drivers are removed, Windows Update delivers drivers as usual. Laptops keep the balanced power plan.</span></p></details>
+      <details><summary><span lang="de">Wird meine Festplatte automatisch gelöscht?</span><span lang="en">Is my drive wiped automatically?</span></summary><p><span lang="de">Nein. Das Windows-Setup fragt wie gewohnt, wohin installiert werden soll.</span><span lang="en">No. Windows Setup asks where to install, as usual.</span></p></details>
+      <details><summary><span lang="de">Brauche ich ein Microsoft-Konto?</span><span lang="en">Do I need a Microsoft account?</span></summary><p><span lang="de">Nein. Die RSD Edition richtet ein lokales Konto ein.</span><span lang="en">No. The RSD Edition sets up a local account.</span></p></details>
+      <details><summary><span lang="de">Kann ich die Programmliste anpassen?</span><span lang="en">Can I customize the software list?</span></summary><p><span lang="de">Ja. Die Liste steht in <code>config\packages.json</code>. Neue Einträge erscheinen automatisch im Auswahlfenster.</span><span lang="en">Yes. The list lives in <code>config\packages.json</code>. New entries show up in the selection window automatically.</span></p></details>
+      <details><summary><span lang="de">Kann ich das Design wieder entfernen?</span><span lang="en">Can I remove the design again?</span></summary><p><span lang="de">Ja. Im Startmenü-Ordner „RootShellDev“ gibt es dafür einen Eintrag; alle geänderten Einstellungen werden aus der Sicherung wiederhergestellt.</span><span lang="en">Yes. The “RootShellDev” Start menu folder has an entry for that; all changed settings are restored from the backup.</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">#<span class="cursor">_</span> RootShellDev</span>
+    <span>© 2026 RootShellDev</span>
+    <nav aria-label="Rechtliches"><a href="/impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a><a href="/datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a><a href="https://github.com/RootShellDev" rel="noopener">GitHub</a><a href="mailto:rootshelldev@donkload.org"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></nav>
+  </div>
+  <div class="wrap" style="margin-top:1rem;font-size:.8rem"><span lang="de">Windows ist eine Marke der Microsoft Corporation. Dieses Projekt steht in keiner Verbindung zu Microsoft.</span><span lang="en">Windows is a trademark of Microsoft Corporation. This project is not affiliated with Microsoft.</span></div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    document.querySelectorAll('[data-alt-de]').forEach(function (i) { i.alt = i.getAttribute('data-alt-' + l); });
+    try { localStorage.setItem('rsd-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('rsd-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'de').slice(0, 2) === 'de' ? 'de' : 'en'));
+  document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
