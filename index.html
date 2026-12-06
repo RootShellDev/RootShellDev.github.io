@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RootShellDev – Schnelle, schlanke Desktop-Programme für Windows</title>
+<meta name="description" content="RootShellDev entwickelt schnelle, schlanke Desktop-Programme für Windows – ohne Tracking, mit Rust und Tauri. Projekte: Donkload, ShellScrub.">
+<meta name="theme-color" content="#0a0618">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="RootShellDev">
+<meta property="og:description" content="Schnelle, schlanke Desktop-Programme für Windows – ohne Tracking.">
+<meta property="og:image" content="https://rootshelldev.org/assets/og.png">
+<meta property="og:url" content="https://rootshelldev.org/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#projekte" data-i18n="skip">Zu den Projekten springen</a>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="#top" aria-label="RootShellDev – Startseite"><img src="assets/logo.svg" alt="" width="34" height="34"><span>Root<b>Shell</b>Dev</span></a>
+  <nav class="nav__links" aria-label="Hauptmenü">
+    <a href="#projekte" data-i18n="nav.projects">Projekte</a>
+    <a href="#prinzipien" data-i18n="nav.about">Prinzipien</a>
+    <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button type="button" data-lang="de" aria-pressed="true">DE</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main id="top">
+  <!-- Kopfbereich -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="prompt" aria-hidden="true"><span class="prompt__user">root@shelldev</span>:<span class="prompt__path">~</span># <span class="prompt__cmd" id="typed"></span><i class="caret"></i></p>
+        <h1 class="hero__name">Root<span>Shell</span>Dev</h1>
+        <p class="lead" data-i18n="hero.lead">Schnelle, schlanke Desktop-Programme für Windows. Ohne Tracking, ohne Ballast – gebaut mit Rust und Tauri.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projekte" data-i18n="hero.cta">Projekte ansehen</a>
+          <a class="btn" href="https://github.com/RootShellDev"><svg viewBox="0 0 16 16" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true"><img src="assets/logo.svg" alt="" width="420" height="420"></div>
+    </div>
+  </section>
+
+  <!-- Projekte -->
+  <section class="band" id="projekte">
+    <div class="wrap">
+      <p class="kicker">./projects</p>
+      <h2 data-i18n="p.title">Projekte</h2>
+      <div class="projects">
+
+        <article class="proj">
+          <a class="proj__shot" href="https://donkload.org" tabindex="-1" aria-hidden="true"><img src="assets/shots/main-de.webp" data-shot="main" alt="" width="1440" height="930" loading="lazy"></a>
+          <div class="proj__body">
+            <div class="proj__head"><h3>Donkload</h3><span class="tag tag--live" data-i18n="tag.live">Verfügbar</span></div>
+            <p class="proj__sub" data-i18n="dk.sub">BitTorrent-Client für Windows</p>
+            <p data-i18n="dk.text">Schnell, schön und ohne Werbung: Rust-Engine, eingebauter Player für fast jedes Format, Steuerung vom Handy, VPN-Schutz, Zeitplan und eigener Tracker.</p>
+            <ul class="chips"><li>Rust</li><li>Tauri</li><li data-i18n="chip.de-en">Deutsch &amp; Englisch</li><li data-i18n="chip.free">Kostenlos</li></ul>
+            <div class="proj__cta">
+              <a class="btn btn--primary" href="https://donkload.org" data-i18n="dk.site">Zur Webseite</a>
+              <a class="btn" href="https://github.com/RootShellDev/donkload/releases/latest" data-i18n="dk.dl">Herunterladen</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj proj--soon">
+          <div class="proj__shot proj__shot--art" aria-hidden="true">
+            <div class="scrub">
+              <span class="scrub__row"><i class="ok">✓</i> <span data-i18n="ss.r1">Privatsphäre</span></span>
+              <span class="scrub__row"><i class="ok">✓</i> <span data-i18n="ss.r2">Ruhe</span></span>
+              <span class="scrub__row"><i class="ok">✓</i> <span data-i18n="ss.r3">Tempo</span></span>
+              <span class="scrub__row"><i class="ok">✓</i> <span data-i18n="ss.r4">Kontrolle</span></span>
+            </div>
+          </div>
+          <div class="proj__body">
+            <div class="proj__head"><h3>ShellScrub</h3><span class="tag tag--soon" data-i18n="tag.soon">In Entwicklung</span></div>
+            <p class="proj__sub" data-i18n="ss.sub">Windows aufräumen – sicher und verständlich</p>
+            <p data-i18n="ss.text">Entfernt Bloatware, Werbung und Datensammelei aus Windows. Geordnet nach Zielen wie Privatsphäre, Ruhe, Tempo und Kontrolle – mit klarer Erklärung zu jeder Änderung.</p>
+            <ul class="chips"><li>Rust</li><li>Tauri</li><li data-i18n="chip.10">10 Sprachen</li></ul>
+            <div class="proj__cta">
+              <a class="btn" href="https://github.com/RootShellDev" data-i18n="ss.follow">Auf GitHub folgen</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Prinzipien -->
+  <section class="band band--alt" id="prinzipien">
+    <div class="wrap">
+      <p class="kicker">./principles</p>
+      <h2 data-i18n="pr.title">Wie ich Software baue</h2>
+      <div class="principles">
+        <div class="pr"><span class="pr__ico" aria-hidden="true">⚡</span><h3 data-i18n="pr.1t">Schnell &amp; schlank</h3><p data-i18n="pr.1d">Rust im Kern, kleine Programme, schneller Start. Nichts, was den Rechner unnötig bremst.</p></div>
+        <div class="pr"><span class="pr__ico" aria-hidden="true">🛡️</span><h3 data-i18n="pr.2t">Ohne Tracking</h3><p data-i18n="pr.2d">Keine Telemetrie, keine Werbung, keine Konten. Was auf deinem PC passiert, bleibt auf deinem PC.</p></div>
+        <div class="pr"><span class="pr__ico" aria-hidden="true">🔒</span><h3 data-i18n="pr.3t">Sicher von Anfang an</h3><p data-i18n="pr.3d">Sicherheit wird mitgeplant und geprüft: Abhängigkeiten auf bekannte Lücken, automatische Tests, Angriffstests.</p></div>
+        <div class="pr"><span class="pr__ico" aria-hidden="true">✨</span><h3 data-i18n="pr.4t">Macht Spaß</h3><p data-i18n="pr.4d">Software darf gut aussehen. Klare Oberflächen, verständliche Texte – auf Deutsch und Englisch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="band" id="kontakt">
+    <div class="wrap contact">
+      <div>
+        <p class="kicker">./contact</p>
+        <h2 data-i18n="c.title">Kontakt</h2>
+        <p class="lead" data-i18n="c.lead">Fragen, Fehler, Ideen oder eine Presseanfrage? Schreib mir einfach.</p>
+        <a class="mail" href="mailto:rootshelldev@donkload.org">rootshelldev@donkload.org</a>
+      </div>
+      <ul class="socials">
+        <li><a href="https://github.com/RootShellDev"><span class="soc__ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span><b>GitHub</b><small>@RootShellDev</small></span></a></li>
+        <li><a href="https://x.com/rootshelldev"><span class="soc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.3H4.3z"/></svg></span><span><b>X</b><small>@rootshelldev</small></span></a></li>
+        <li><a href="https://www.instagram.com/rootshelldev/"><span class="soc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></span><span><b>Instagram</b><small>@rootshelldev</small></span></a></li>
+        <li><a href="https://donkload.org"><span class="soc__ico" aria-hidden="true">🫏</span><span><b>Donkload</b><small>donkload.org</small></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap foot__in">
+  <span>© 2026 RootShellDev</span>
+  <nav aria-label="Rechtliches"><a href="impressum.html" data-i18n="f.imp">Impressum</a><a href="datenschutz.html" data-i18n="f.priv">Datenschutz</a></nav>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
