@@ -12,11 +12,17 @@
     'w11.sub': 'Lean Windows 11 Pro for developers',
     'w11.text': 'Turns the official Windows 11 ISO into your own install media: Pro only, no bloatware, software selection during setup and a custom icon design for every app.',
     'w11.c1': '56 apps', 'w11.c2': '80 icons',
+    'f1': 'Projects', 'f2': '& Tauri at the core', 'f3': 'tracking, ads, accounts', 'f4': 'Bilingual',
+    'p.lead': 'Free and without data collection – every project with its own page and download on GitHub.',
+    'dk.kind': 'Desktop app', 'w11.kind': 'Windows build kit',
+    'dk.text2': 'Rust engine, built-in player, control from your phone and VPN protection – fast and ad-free.',
+    'w11.text2': 'Your own ISO from the Microsoft original: Pro only, no bloatware, software selection during setup and a custom icon design.',
+    'ss.text2': 'Removes bloatware, ads and data collection – organised by goals, with an explanation for every change.',
     'ss.follow': 'Follow on GitHub', 'pr.title': 'How I build software',
     'pr.1t': 'Fast & lightweight', 'pr.1d': 'Rust at the core, small programs, quick start-up. Nothing that slows your PC down for no reason.',
     'pr.2t': 'No tracking', 'pr.2d': 'No telemetry, no ads, no accounts. What happens on your PC stays on your PC.',
     'pr.3t': 'Secure from the start', 'pr.3d': 'Security is planned and checked: dependencies scanned for known issues, automated tests, attack tests.',
-    'pr.4t': 'Fun to use', 'pr.4d': 'Software may look good. Clear interfaces, plain language – in German and English.',
+    'pr.4t': 'Clearly designed', 'pr.4d': 'Software may look good. Clear interfaces, plain language – in German and English.',
     'c.title': 'Contact', 'c.lead': 'Questions, bugs, ideas or a press enquiry? Just write to me.', 'f.imp': 'Legal notice', 'f.priv': 'Privacy',
   };
   const DE = {};
