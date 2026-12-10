@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HexSeal – Post-Quanten-Verschlüsselung | RootShellDev</title>
+<meta property="og:url" content="https://rootshelldev.org/hexseal/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="HexSeal verschlüsselt Dateien, Ordner und Bilder mit Argon2id, XChaCha20-Poly1305 und ML-KEM-1024 + X25519. Kostenlos, Open Source, für Windows.">
+<meta property="og:title" content="HexSeal – Post-Quantum Encryption">
+<meta property="og:description" content="Encrypt files, folders and images with post-quantum key exchange. Free and open source for Windows.">
+<meta property="og:image" content="https://rootshelldev.org/hexseal/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<style>
+:root{--bg:#0a0e13;--bg2:#0d131a;--s1:#111821;--s2:#16202b;--b:#213040;--t:#e6edf3;--t2:#a9b6c4;--m:#74859a;--a:#22d3ee;--g:linear-gradient(135deg,#5eead4,#22d3ee 50%,#6366f1);--r:16px;--f:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"Cascadia Code",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(10,14,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+.nav{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--t)}
+.brand img{width:28px;height:28px}
+.nav nav{display:flex;gap:20px;margin-left:auto}.nav nav a{color:var(--t2);font-size:15px}.nav nav a:hover{color:var(--t);text-decoration:none}
+.lang{display:flex;gap:6px}
+.lang button{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t2);font:inherit;font-size:13px;cursor:pointer}
+.lang button.on{border-color:var(--a);color:var(--t);background:rgba(34,211,238,.1)}
+.flag{width:20px;height:14px;border-radius:2px;display:block}
+.hero{position:relative;padding:96px 0 72px;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16.2v32.3L28 64.7 0 48.5V16.2zM28 64.7v32.3' fill='none' stroke='%2322d3ee' stroke-opacity='.08'/%3E%3C/svg%3E");mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.hero>*{position:relative}
+.hero img.logo{display:block;margin:0 auto;width:120px;height:120px;filter:drop-shadow(0 20px 40px rgba(34,211,238,.25))}
+.pill{display:inline-flex;gap:8px;align-items:center;margin:24px 0 0;padding:6px 14px;border:1px solid rgba(34,211,238,.35);border-radius:99px;color:var(--a);font-size:14px;background:rgba(34,211,238,.08)}
+h1{font-size:clamp(2.2rem,1.4rem + 3.5vw,4rem);line-height:1.08;letter-spacing:-.03em;margin:20px auto 16px;max-width:15ch}
+h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);color:var(--t2);max-width:60ch;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:12px;font-weight:650;font-size:16px;border:1px solid var(--b);color:var(--t);background:var(--s2)}
+.btn:hover{text-decoration:none;border-color:var(--a)}
+.btn.p{background:var(--g);color:#04141a;border:0;box-shadow:0 12px 32px -12px var(--a)}
+.btn small{font-weight:500;opacity:.75}
+.meta{margin-top:16px;color:var(--m);font-size:14px}
+.shot{margin:56px auto 0;max-width:1000px;border-radius:14px;border:1px solid var(--b);box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03);overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+section{padding:80px 0;border-top:1px solid var(--b)}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);letter-spacing:-.02em;margin:0 0 12px;text-align:center}
+.sub{color:var(--t2);text-align:center;max-width:62ch;margin:0 auto 48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px;border:1px solid var(--b);border-radius:var(--r);background:var(--s1)}
+.card .ic{width:44px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--g);color:#04141a;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--t2);font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--s1);border:1px solid var(--b);border-radius:var(--r);overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--b);font-size:15px}
+th{color:var(--m);font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){text-align:center;width:22%}
+tr:last-child td{border-bottom:0}
+.y{color:#34d399;font-weight:700}.n{color:#f87171;font-weight:700}.w{color:#fbbf24}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shots img{width:100%;border-radius:12px;border:1px solid var(--b)}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:0 auto}
+.dl a.card{display:flex;flex-direction:column;gap:6px;color:var(--t)}.dl a.card:hover{text-decoration:none;border-color:var(--a)}
+.dl strong{font-size:20px}.dl span{color:var(--m);font-size:14px}
+.steps{max-width:760px;margin:40px auto 0;counter-reset:s;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 18px 48px;color:var(--t2)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:1px solid var(--b);color:var(--a);font-weight:700}
+.algos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.algos span{padding:8px 14px;border:1px solid var(--b);border-radius:10px;background:var(--s1);font-family:var(--mono);font-size:14px}
+footer{border-top:1px solid var(--b);padding:32px 0;color:var(--m);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+[data-l="en"]{display:none}html[lang="en"] [data-l="de"]{display:none}html[lang="en"] [data-l="en"]{display:revert}
+@media (max-width:880px){.grid,.shots{grid-template-columns:1fr}.dl{grid-template-columns:1fr}.nav nav{display:none}.lang{margin-left:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/" title="RootShellDev"><img src="assets/logo.svg" alt="">HexSeal</a>
+  <nav>
+    <a href="#features"><span data-l="de">Funktionen</span><span data-l="en">Features</span></a>
+    <a href="#compare"><span data-l="de">Vergleich</span><span data-l="en">Compare</span></a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/RootShellDev/hexseal">GitHub</a>
+  </nav>
+  <div class="lang">
+    <button data-set="de" aria-label="Deutsch"><svg class="flag" viewBox="0 0 3 3" preserveAspectRatio="none"><rect width="3" height="1"/><rect y="1" width="3" height="1" fill="#D00"/><rect y="2" width="3" height="1" fill="#FFCE00"/></svg>DE</button>
+    <button data-set="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <img class="logo" src="assets/logo.svg" alt="HexSeal">
+  <div class="pill">ML-KEM-1024 · FIPS 203 · <span data-l="de">Post-Quanten</span><span data-l="en">Post-quantum</span></div>
+  <h1 data-l="de">Deine Dateien. <span>Quantensicher versiegelt.</span></h1>
+  <h1 data-l="en">Your files. <span>Sealed for the quantum era.</span></h1>
+  <p class="lead" data-l="de">HexSeal verschlüsselt Dateien, Ordner und Bilder mit Argon2id, XChaCha20-Poly1305 und hybridem ML-KEM-1024 + X25519 – manipulationssicher, kostenlos und Open Source.</p>
+  <p class="lead" data-l="en">HexSeal encrypts files, folders and images with Argon2id, XChaCha20-Poly1305 and hybrid ML-KEM-1024 + X25519 – tamper-proof, free and open source.</p>
+  <div class="cta">
+    <a class="btn p" href="#download">⬇ <span data-l="de">Für Windows herunterladen</span><span data-l="en">Download for Windows</span></a>
+    <a class="btn" href="https://github.com/RootShellDev/hexseal"><span data-l="de">Quellcode auf GitHub</span><span data-l="en">Source on GitHub</span></a>
+  </div>
+  <p class="meta">Windows 10/11 · 64 &amp; 32 Bit · 10 <span data-l="de">Sprachen</span><span data-l="en">languages</span> · MIT</p>
+  <div class="shot"><img src="assets/img/encrypt.webp" alt="HexSeal" width="1200" height="780"></div>
+</div>
+
+<section id="features"><div class="wrap">
+  <h2 data-l="de">Alles, was Verschlüsselung heute braucht</h2><h2 data-l="en">Everything encryption needs today</h2>
+  <p class="sub" data-l="de">Gebaut auf geprüften RustCrypto-Bibliotheken – keine selbst erfundene Kryptografie, keine Telemetrie, kein Netzwerkzugriff.</p>
+  <p class="sub" data-l="en">Built on audited RustCrypto libraries – no home-made cryptography, no telemetry, no network access.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">⚛</div><h3 data-l="de">Post-Quanten-Teilen</h3><h3 data-l="en">Post-quantum sharing</h3><p data-l="de">Verschlüssle für öffentliche Schlüssel deiner Kontakte – ohne je ein Passwort auszutauschen. Hybrid aus ML-KEM-1024 und X25519.</p><p data-l="en">Encrypt for your contacts' public keys without ever sharing a password. Hybrid ML-KEM-1024 and X25519.</p></div>
+    <div class="card"><div class="ic">✓</div><h3 data-l="de">Manipulationssicher</h3><h3 data-l="en">Tamper-proof</h3><p data-l="de">Jeder 1-MiB-Block ist authentifiziert. Ein einziges verändertes Bit wird erkannt – Klartext wird erst nach der Prüfung geschrieben.</p><p data-l="en">Every 1 MiB chunk is authenticated. A single flipped bit is detected – plaintext is written only after verification.</p></div>
+    <div class="card"><div class="ic">🔑</div><h3 data-l="de">Passwort + Schlüsseldateien</h3><h3 data-l="en">Password + keyfiles</h3><p data-l="de">Argon2id mit bis zu 2 GiB RAM macht Brute-Force extrem teuer. Schlüsseldateien als zweiter Faktor.</p><p data-l="en">Argon2id with up to 2 GiB RAM makes brute force extremely expensive. Keyfiles as a second factor.</p></div>
+    <div class="card"><div class="ic">⧉</div><h3 data-l="de">Kaskaden-Modus</h3><h3 data-l="en">Cascade mode</h3><p data-l="de">AES-256-GCM und XChaCha20-Poly1305 hintereinander – sicher, selbst wenn ein Verfahren gebrochen wird.</p><p data-l="en">AES-256-GCM and XChaCha20-Poly1305 in sequence – secure even if one cipher is broken.</p></div>
+    <div class="card"><div class="ic">📁</div><h3 data-l="de">Ordner &amp; Bilder</h3><h3 data-l="en">Folders &amp; images</h3><p data-l="de">Ganze Ordner werden zu einer Datei – Namen und Struktur bleiben verborgen. Rechtsklick im Explorer genügt.</p><p data-l="en">Entire folders become one file – names and structure stay hidden. Just right-click in Explorer.</p></div>
+    <div class="card"><div class="ic">🗑</div><h3 data-l="de">Schredder</h3><h3 data-l="en">Shredder</h3><p data-l="de">Originale nach geprüfter Verschlüsselung mit 1, 3 oder 7 Durchläufen überschreiben und löschen.</p><p data-l="en">Overwrite and delete originals after verified encryption with 1, 3 or 7 passes.</p></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2 data-l="de">HexSeal und VeraCrypt</h2><h2 data-l="en">HexSeal and VeraCrypt</h2>
+  <p class="sub" data-l="de">VeraCrypt ist hervorragend für Festplatten-Verschlüsselung. HexSeal schützt und teilt einzelne Dateien und Ordner – mit Funktionen, die VeraCrypt nicht hat.</p>
+  <p class="sub" data-l="en">VeraCrypt is excellent for disk encryption. HexSeal protects and shares individual files and folders – with features VeraCrypt does not have.</p>
+  <table>
+    <tr><th></th><th>HexSeal</th><th>VeraCrypt</th></tr>
+    <tr><td data-l="de">Erkennt Manipulation (AEAD)</td><td data-l="en">Detects tampering (AEAD)</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td data-l="de">Post-Quanten-Schlüsselaustausch</td><td data-l="en">Post-quantum key exchange</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td data-l="de">Argon2id-Passwortableitung</td><td data-l="en">Argon2id password hashing</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Dateien/Ordner ohne Container</td><td data-l="en">Files/folders without containers</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td data-l="de">Verschlüsselungs-Kaskaden</td><td data-l="en">Cipher cascades</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Systemlaufwerk, versteckte Volumes</td><td data-l="en">System drive, hidden volumes</td><td class="n">✗</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Unabhängiges Audit</td><td data-l="en">Independent audit</td><td class="w">⏳</td><td class="y">✓</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-l="de">Durchdacht bis ins Detail</h2><h2 data-l="en">Designed down to the detail</h2>
+  <p class="sub" data-l="de">Dunkles und helles Design, 10 Sprachen, Explorer-Integration und klare Fortschrittsanzeige.</p>
+  <p class="sub" data-l="en">Dark and light design, 10 languages, Explorer integration and clear progress.</p>
+  <div class="shots"><img src="assets/img/keys.webp" alt="" loading="lazy"><img src="assets/img/decrypt-light.webp" alt="" loading="lazy"><img src="assets/img/settings.webp" alt="" loading="lazy"></div>
+  <div class="algos" style="margin-top:40px"><span>Argon2id</span><span>XChaCha20-Poly1305</span><span>AES-256-GCM</span><span>ML-KEM-1024</span><span>X25519</span><span>HKDF-SHA-512</span></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>Download</h2>
+  <p class="sub" data-l="de">Kostenlos und quelloffen. Der Installer fragt nach deiner Sprache und richtet das Explorer-Kontextmenü ein.</p>
+  <p class="sub" data-l="en">Free and open source. The installer asks for your language and sets up the Explorer context menu.</p>
+  <div class="dl">
+    <a class="card" href="https://github.com/RootShellDev/hexseal/releases/latest"><strong>Windows 64 Bit</strong><span>HexSeal_x64-setup.exe · <span data-l="de">empfohlen</span><span data-l="en">recommended</span></span></a>
+    <a class="card" href="https://github.com/RootShellDev/hexseal/releases/latest"><strong>Windows 32 Bit</strong><span>HexSeal_x86-setup.exe</span></a>
+  </div>
+  <ol class="steps">
+    <li data-l="de">Installer herunterladen, starten und Sprache wählen.</li><li data-l="en">Download the installer, run it and pick your language.</li>
+    <li data-l="de">Rechtsklick auf Datei oder Ordner → <b>Mit HexSeal verschlüsseln</b>.</li><li data-l="en">Right-click a file or folder → <b>Encrypt with HexSeal</b>.</li>
+    <li data-l="de">Zum Öffnen einfach doppelt auf die <code>.hxs</code>-Datei klicken.</li><li data-l="en">To open, just double-click the <code>.hxs</code> file.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 <a href="/">RootShellDev</a> · MIT · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html"><span data-l="de">Datenschutz</span><span data-l="en">Privacy</span></a></span>
+  <span><a href="mailto:rootshelldev@donkload.org">rootshelldev@donkload.org</a> · <a href="https://github.com/RootShellDev/hexseal/blob/main/docs/FORMAT.md"><span data-l="de">Dateiformat</span><span data-l="en">File format</span></a></span>
+</div></footer>
+
+<script>
+(function(){
+  var KEY="hexseal.site.lang";
+  function set(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});try{localStorage.setItem(KEY,l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  set(saved||((navigator.language||"de").slice(0,2)==="de"?"de":"en"));
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+})();
+</script>
+</body>
+</html>

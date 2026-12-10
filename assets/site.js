@@ -7,7 +7,7 @@
     'dk.sub': 'BitTorrent client for Windows',
     'dk.text': 'Fast, good-looking and ad-free: Rust engine, built-in player for almost every format, control from your phone, VPN protection, scheduler and your own tracker.',
     'chip.de-en': 'German & English', 'chip.free': 'Free', 'chip.10': '10 languages', 'dk.site': 'Visit website', 'dk.dl': 'Download',
-    'ss.sub': 'Clean up Windows – safely and clearly', 'ss.r1': 'Privacy', 'ss.r2': 'Peace', 'ss.r3': 'Speed', 'ss.r4': 'Control',
+    'ss.sub': 'Clean up Windows – safely and clearly', 'hs.sub': 'Post-quantum encryption for files and folders', 'hs.text': 'Encrypts files, folders and images with Argon2id, XChaCha20 and ML-KEM-1024 – tamper-proof and shareable without exchanging passwords.', 'ss.r1': 'Privacy', 'ss.r2': 'Peace', 'ss.r3': 'Speed', 'ss.r4': 'Control',
     'ss.text': 'Removes bloatware, ads and data collection from Windows. Organised by goals such as privacy, peace, speed and control – with a clear explanation for every change.',
     'w11.sub': 'Lean Windows 11 Pro for developers',
     'w11.text': 'Turns the official Windows 11 ISO into your own install media: Pro only, no bloatware, software selection during setup and a custom icon design for every app.',
