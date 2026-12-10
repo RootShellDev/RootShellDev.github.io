@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShellScrub – Windows aufräumen | RootShellDev</title>
+<meta name="description" content="ShellScrub entfernt Bloatware, Werbung und Telemetrie aus Windows 10 und 11 – mit Wächter, Probezeit, Wirkungsbericht und Rückgängig per Klick. Kostenlos und Open Source.">
+<meta property="og:title" content="ShellScrub – Windows aufräumen, sicher und verständlich">
+<meta property="og:description" content="Windows-Debloater mit Wächter, Probezeit und Rückgängig per Klick. Kostenlos, Open Source, ohne Telemetrie.">
+<meta property="og:image" content="https://rootshelldev.org/shellscrub/assets/img/de-1-overview.webp">
+<meta name="theme-color" content="#0F0A1F">
+<link rel="icon" type="image/png" href="/win11/assets/img/favicon.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/win11/assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/win11/assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/win11/assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(/win11/assets/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(/win11/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(/win11/assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+:root{--void:#0F0A1F;--base:#120C26;--deep:#1E1442;--surf:#2E195C;--line:#2F2260;--violet:#7C5CE0;--lav:#A78BFA;--mint:#34D399;--text:#F4F0FF;--muted:#B4A8DC;--dim:#7D70AD;
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--text);font:400 clamp(1rem,.96rem + .2vw,1.0625rem)/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[data-lang=de] [lang=en],html[data-lang=en] [lang=de]{display:none}
+a{color:var(--lav);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#D4C6FF}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.cursor{color:var(--mint)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,10,31,.78);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(124,92,224,.22)}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand img{width:32px;height:32px}
+.links{display:flex;gap:1.4rem;margin-left:auto;font-size:.92rem}
+.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--text)}
+.lang{display:flex;gap:.25rem;border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.lang button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.35rem;padding:.3rem .6rem;border-radius:999px;font:600 .78rem var(--mono);color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--surf);color:var(--text)}
+.lang svg{width:18px;height:12px;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.25rem;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--violet);color:#fff}.btn-primary:hover{background:#8B6CF6;color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(46,25,92,.35)}.btn-ghost:hover{border-color:var(--lav);color:var(--text)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:.5rem .9rem;font-size:.88rem}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 30%,rgba(124,92,224,.35),transparent 70%),radial-gradient(40% 60% at 70% 100%,rgba(52,211,153,.12),transparent 70%)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--void),transparent 30%)}
+.hero .wrap{position:relative;padding:clamp(4.5rem,10vw,8.5rem) 0 clamp(4rem,8vw,6.5rem)}
+.eyebrow{font:700 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(2.4rem,1.6rem + 4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:.9rem 0 1.2rem;max-width:12ch}
+h1 em{font-style:normal;background:linear-gradient(90deg,#C4B5FD,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.08rem,1rem + .4vw,1.3rem);color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.2rem;padding:0;list-style:none}
+.chips li{font:500 .8rem var(--mono);color:var(--muted);border:1px solid var(--line);background:rgba(18,12,38,.6);border-radius:999px;padding:.35rem .8rem}
+.chips li:before{content:"#_ ";color:var(--mint)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:2rem 1.5rem;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font:700 clamp(1.8rem,1.4rem + 1.5vw,2.6rem) var(--mono);letter-spacing:-.03em}
+.stat b span{color:var(--mint)}
+.stat small{color:var(--muted);font-size:.9rem}
+/* sections */
+section{padding:clamp(4rem,8vw,6.5rem) 0;border-bottom:1px solid rgba(47,34,96,.6)}
+.kicker{font:700 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+h2{font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);line-height:1.1;letter-spacing:-.025em;margin:.6rem 0 1rem;font-weight:800;max-width:22ch}
+.sub{color:var(--muted);max-width:40rem;margin:0 0 2.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.card{background:linear-gradient(180deg,rgba(46,25,92,.28),rgba(18,12,38,.6));border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.card h3{margin:.9rem 0 .4rem;font-size:1.1rem;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.hexi{width:44px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--surf);color:var(--mint)}
+.hexi svg{width:22px;height:22px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.shot{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--base)}
+.shot img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.02)}
+.shot figcaption{padding:.85rem 1.1rem;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--text);font-weight:600}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:16px;padding:1.6rem;background:rgba(18,12,38,.55)}
+.steps li:before{content:"0" counter(s);font:700 .85rem var(--mono);color:var(--mint);display:block;margin-bottom:.8rem}
+.steps h3{margin:0 0 .4rem;font-size:1.08rem}.steps p{margin:0;color:var(--muted);font-size:.95rem}
+code,.kbd{font:500 .85em var(--mono);background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;color:#D9D0F5}
+.term{margin-top:1.4rem;border:1px solid var(--line);border-radius:14px;background:var(--base);overflow:hidden}
+.term-bar{display:flex;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--surf)}
+.term pre{margin:0;padding:1.1rem 1.2rem;font:500 .88rem/1.7 var(--mono);color:#D9D0F5;overflow-x:auto}
+.term .p{color:var(--lav)}.term .ok{color:var(--mint)}.term .dim{color:var(--dim)}
+/* programs */
+.cats{columns:3 300px;column-gap:1rem}
+.cat{break-inside:avoid;margin:0 0 1rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;background:rgba(18,12,38,.55)}
+.cat h3{margin:0 0 .7rem;font:700 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lav)}
+.cat ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.cat li{display:flex;align-items:center;gap:.6rem;font-size:.93rem;color:var(--muted)}
+.cat li.rec{color:var(--text)}
+.cat li.rec:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);margin-left:auto;flex:none}
+.legend{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.9rem;margin:-1.6rem 0 1.8rem}
+.legend i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cmp ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.cmp li{display:flex;gap:.6rem;align-items:baseline;color:var(--muted);font-size:.95rem}
+.cmp li:before{font:700 .9rem var(--mono);flex:none}
+.cmp .out li:before{content:"✕";color:#FF8FA8}
+.cmp .in li:before{content:"✓";color:var(--mint)}
+.cmp h3{margin:0 0 1rem;font-size:1.05rem}
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:52rem}
+details{border:1px solid var(--line);border-radius:12px;background:rgba(18,12,38,.55)}
+summary{cursor:pointer;list-style:none;padding:1.05rem 1.3rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:700 1.1rem var(--mono);color:var(--lav);transition:transform .25s var(--ease)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0;padding:0 1.3rem 1.2rem;color:var(--muted)}
+/* download */
+.dl{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:start}
+.dl-card{border:1px solid var(--violet);border-radius:18px;padding:2rem;background:radial-gradient(120% 120% at 0 0,rgba(124,92,224,.28),rgba(18,12,38,.85) 60%)}
+.dl-card h3{margin:0 0 .2rem;font-size:1.35rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;margin:1.4rem 0;font-size:.88rem}
+.meta dt{color:var(--dim)}.meta dd{margin:0;font-family:var(--mono);color:#D9D0F5;word-break:break-all}
+.note{border-left:3px solid var(--mint);background:rgba(52,211,153,.06);padding:1rem 1.2rem;border-radius:0 12px 12px 0;color:var(--muted);font-size:.93rem}
+.req{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.req li{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;background:rgba(18,12,38,.55);font-size:.93rem;color:var(--muted)}
+.req b{color:var(--text);display:block;font-weight:600}
+footer{padding:2.5rem 0 3rem;color:var(--dim);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center}
+footer nav{display:flex;gap:1.2rem;margin-left:auto}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media (max-width:960px){.links{display:none}.grid3,.steps{grid-template-columns:1fr}.dl,.cmp,.gallery{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.nav .btn{display:none}.hero-bg:after{background:linear-gradient(0deg,var(--void) 10%,rgba(15,10,31,.86) 60%,rgba(15,10,31,.6))}}
+
+/* ShellScrub */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3rem;align-items:center}
+.hero-shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(124,92,224,.7),0 0 0 1px rgba(221,211,255,.06)}
+.hero-shot img{width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card--hl{border-color:rgba(124,92,224,.6)}
+.card .tagx{display:inline-block;margin-left:.5rem;font:700 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint);vertical-align:middle}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.goal{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;background:rgba(18,12,38,.55)}
+.goal h3{margin:0 0 .35rem;font-size:1rem}.goal p{margin:0;color:var(--muted);font-size:.92rem}
+.goal b{font:700 .78rem var(--mono);color:var(--mint);float:right}
+.dlbtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+@media (max-width:960px){.hero-grid,.grid2,.goals{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/win11/assets/img/logo.png" alt="" width="32" height="32"><span>RootShellDev</span></a>
+    <nav class="links" aria-label="Seitennavigation">
+      <a href="#features"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
+      <a href="#screens">Screenshots</a>
+      <a href="#anleitung"><span lang="de">Anleitung</span><span lang="en">Guide</span></a>
+      <a href="#sicherheit"><span lang="de">Sicherheit</span><span lang="en">Security</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true"><svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>DE</button>
+      <button type="button" data-set="en" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button>
+    </div>
+    <a class="btn btn-primary" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">#_ RootShellDev · Version 1.0</div>
+      <h1>Shell<em>Scrub</em></h1>
+      <p class="lead"><span lang="de">Windows aufräumen – sicher und verständlich. Entfernt Bloatware, Werbung und Datensammelei, erklärt jede Änderung und macht alles mit einem Klick rückgängig.</span><span lang="en">Clean up Windows – safely and clearly. Removes bloatware, ads and data collection, explains every change and undoes everything in one click.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span lang="de">Kostenlos herunterladen</span><span lang="en">Download for free</span></a>
+        <a class="btn btn-ghost" href="https://github.com/RootShellDev/shellscrub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+      <ul class="chips">
+        <li>Windows 10 &amp; 11</li><li><span lang="de">Ohne Telemetrie</span><span lang="en">No telemetry</span></li><li><span lang="de">10 Sprachen</span><span lang="en">10 languages</span></li><li>Open Source</li><li>64 &amp; 32 Bit</li>
+      </ul>
+    </div>
+    <div class="hero-shot">
+      <img lang="de" src="assets/img/de-1-overview.webp" width="1600" height="1000" alt="ShellScrub Übersicht mit Clean-Score">
+      <img lang="en" src="assets/img/en-1-overview.webp" width="1600" height="1000" alt="ShellScrub overview with clean score">
+    </div>
+  </div>
+</div>
+
+<div class="wrap stats" aria-label="Kennzahlen">
+  <div class="stat"><b>62<span>_</span></b><small><span lang="de">Tweaks, nach Ziel geordnet</span><span lang="en">tweaks, organised by goal</span></small></div>
+  <div class="stat"><b>100+<span>_</span></b><small><span lang="de">entfernbare Apps</span><span lang="en">removable apps</span></small></div>
+  <div class="stat"><b>1<span>_</span></b><small><span lang="de">Klick zum Rückgängigmachen</span><span lang="en">click to undo</span></small></div>
+  <div class="stat"><b>0<span>_</span></b><small><span lang="de">Telemetrie, Werbung, Konten</span><span lang="en">telemetry, ads, accounts</span></small></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Funktionen</span><span lang="en">Features</span></div>
+    <h2><span lang="de">Mehr als ein Debloater.</span><span lang="en">More than a debloater.</span></h2>
+    <p class="sub"><span lang="de">Andere Tools ändern Einstellungen und vergessen sie. ShellScrub zeigt vorher, was passiert, sichert alles und passt danach auf, dass es so bleibt.</span><span lang="en">Other tools change settings and forget about them. ShellScrub shows what will happen, backs everything up and makes sure it stays that way.</span></p>
+    <div class="grid2">
+      <article class="card card--hl reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 12l6-6M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5"/></svg></div><h3><span lang="de">Wächter</span><span lang="en">Guardian</span><span class="tagx"><span lang="de">Original</span><span lang="en">Original</span></span></h3><p><span lang="de">Windows-Updates setzen gern heimlich Einstellungen zurück und installieren entfernte Apps wie Copilot neu. Der Wächter merkt das, nennt das verantwortliche Update und stellt alles mit einem Klick wieder her – auf Wunsch automatisch bei jeder Anmeldung.</span><span lang="en">Windows updates like to quietly reset settings and reinstall removed apps such as Copilot. The Guardian notices, names the update responsible and restores everything in one click – optionally at every sign-in.</span></p></article>
+      <article class="card card--hl reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2h4M12 14l3-3M12 6a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></svg></div><h3><span lang="de">Probezeit</span><span lang="en">Probation</span><span class="tagx"><span lang="de">Original</span><span lang="en">Original</span></span></h3><p><span lang="de">Nach dem Anwenden hast du 60 Sekunden zum Bestätigen. Ohne Bestätigung setzt ShellScrub alles automatisch zurück – wie beim Ändern der Bildschirmauflösung. Ein Sicherheitsnetz, falls etwas nicht passt.</span><span lang="en">After applying you have 60 seconds to confirm. Without confirmation ShellScrub reverts everything automatically – just like changing the display resolution. A safety net in case something isn't right.</span></p></article>
+      <article class="card card--hl reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3><span lang="de">Wirkungsbericht</span><span lang="en">Impact report</span><span class="tagx"><span lang="de">Original</span><span lang="en">Original</span></span></h3><p><span lang="de">Schwarz auf weiß sehen, was es gebracht hat: Prozesse, Dienste, Autostart, RAM-Verbrauch und welche Telemetrie- und Werbeserver von Microsoft dein PC kontaktiert hat – vorher und nachher.</span><span lang="en">See in black and white what it achieved: processes, services, autostart, RAM usage and which Microsoft telemetry and ad servers your PC contacted – before and after.</span></p></article>
+      <article class="card card--hl reveal"><div class="hexi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3><span lang="de">Röntgenblick</span><span lang="en">X-ray</span><span class="tagx"><span lang="de">Original</span><span lang="en">Original</span></span></h3><p><span lang="de">Jeder Tweak zeigt auf Klick, welcher Wert sich auf deinem PC von was auf was ändert. Keine Blackbox, kein Rätselraten – bevor du irgendetwas anwendest.</span><span lang="en">Every tweak shows, on click, which value on your PC changes from what to what. No black box, no guesswork – before you apply anything.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ziele">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Nach Zielen geordnet</span><span lang="en">Organised by goal</span></div>
+    <h2><span lang="de">Du sagst, was du willst. Nicht, wo es steht.</span><span lang="en">Tell it what you want. Not where it lives.</span></h2>
+    <p class="sub"><span lang="de">Statt nach Windows-Bereichen sind alle Tweaks danach sortiert, was sie für dich tun.</span><span lang="en">Instead of Windows areas, every tweak is sorted by what it does for you.</span></p>
+    <div class="goals">
+      <div class="goal reveal"><b>11</b><h3><span lang="de">Privatsphäre</span><span lang="en">Privacy</span></h3><p><span lang="de">Telemetrie, Werbe-ID, Standort, Copilot, Recall, KI in Edge und Chrome, Bing-Websuche.</span><span lang="en">Telemetry, advertising ID, location, Copilot, Recall, AI in Edge and Chrome, Bing web search.</span></p></div>
+      <div class="goal reveal"><b>13</b><h3><span lang="de">Ruhe</span><span lang="en">Peace &amp; quiet</span></h3><p><span lang="de">Keine Tipps, Vorschläge und Werbung in Start, Einstellungen, Sperrbildschirm, Edge und Suche.</span><span lang="en">No tips, suggestions and ads in Start, Settings, lock screen, Edge and search.</span></p></div>
+      <div class="goal reveal"><b>6</b><h3><span lang="de">Tempo</span><span lang="en">Speed</span></h3><p><span lang="de">Animationen, Transparenz, Autostart-Verzögerung, Game Bar und KI-Dienst.</span><span lang="en">Animations, transparency, startup delay, Game Bar and AI service.</span></p></div>
+      <div class="goal reveal"><b>7</b><h3><span lang="de">Kontrolle</span><span lang="en">Control</span></h3><p><span lang="de">Updates, automatische Neustarts, Treiber, BitLocker-Automatik, Schnellstart.</span><span lang="en">Updates, automatic restarts, drivers, automatic BitLocker, Fast Startup.</span></p></div>
+      <div class="goal reveal"><b>23</b><h3><span lang="de">Bedienung</span><span lang="en">Usability</span></h3><p><span lang="de">Dunkelmodus, Taskleiste, Startmenü, Explorer, klassisches Kontextmenü, Andocken.</span><span lang="en">Dark mode, taskbar, Start menu, Explorer, classic context menu, snapping.</span></p></div>
+      <div class="goal reveal"><b>100+</b><h3>Apps</h3><p><span lang="de">Microsoft-Apps, Werbe-Apps wie Candy Crush und TikTok, Xbox und OneDrive.</span><span lang="en">Microsoft apps, promo apps such as Candy Crush and TikTok, Xbox and OneDrive.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="kicker">Screenshots</div>
+    <h2><span lang="de">So sieht ShellScrub aus</span><span lang="en">What ShellScrub looks like</span></h2>
+    <p class="sub"><span lang="de">Dunkles und helles Design, in 10 Sprachen.</span><span lang="en">Dark and light theme, in 10 languages.</span></p>
+    <div class="gallery">
+      <figure class="shot reveal"><a lang="de" href="assets/img/de-2-tweaks.webp"><img src="assets/img/de-2-tweaks.webp" width="1600" height="1000" loading="lazy" alt="Tweaks mit Röntgenblick"></a><a lang="en" href="assets/img/en-2-tweaks.webp"><img src="assets/img/en-2-tweaks.webp" width="1600" height="1000" loading="lazy" alt="Tweaks with X-ray"></a><figcaption><b><span lang="de">Tweaks mit Röntgenblick</span><span lang="en">Tweaks with X-ray</span></b> – <span lang="de">jede Änderung nachvollziehbar</span><span lang="en">every change transparent</span></figcaption></figure>
+      <figure class="shot reveal"><a lang="de" href="assets/img/de-3-apps.webp"><img src="assets/img/de-3-apps.webp" width="1600" height="1000" loading="lazy" alt="Apps entfernen"></a><a lang="en" href="assets/img/en-3-apps.webp"><img src="assets/img/en-3-apps.webp" width="1600" height="1000" loading="lazy" alt="Remove apps"></a><figcaption><b><span lang="de">Apps entfernen</span><span lang="en">Remove apps</span></b> – <span lang="de">nur was wirklich installiert ist</span><span lang="en">only what is actually installed</span></figcaption></figure>
+      <figure class="shot reveal"><a lang="de" href="assets/img/de-4-guardian.webp"><img src="assets/img/de-4-guardian.webp" width="1600" height="1000" loading="lazy" alt="Wächter"></a><a lang="en" href="assets/img/en-4-guardian.webp"><img src="assets/img/en-4-guardian.webp" width="1600" height="1000" loading="lazy" alt="Guardian"></a><figcaption><b><span lang="de">Wächter</span><span lang="en">Guardian</span></b> – <span lang="de">erkennt, was Windows zurückgestellt hat</span><span lang="en">detects what Windows changed back</span></figcaption></figure>
+      <figure class="shot reveal"><a lang="de" href="assets/img/de-6-probation.webp"><img src="assets/img/de-6-probation.webp" width="1600" height="1000" loading="lazy" alt="Probezeit"></a><a lang="en" href="assets/img/en-6-probation.webp"><img src="assets/img/en-6-probation.webp" width="1600" height="1000" loading="lazy" alt="Probation"></a><figcaption><b><span lang="de">Probezeit</span><span lang="en">Probation</span></b> – <span lang="de">60 Sekunden zum Bestätigen</span><span lang="en">60 seconds to confirm</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="anleitung">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Anleitung</span><span lang="en">Guide</span></div>
+    <h2><span lang="de">In sechs Schritten zum sauberen Windows</span><span lang="en">A clean Windows in six steps</span></h2>
+    <p class="sub"><span lang="de">Keine Vorkenntnisse nötig. Jeder Schritt lässt sich rückgängig machen.</span><span lang="en">No prior knowledge needed. Every step can be undone.</span></p>
+    <ol class="steps">
+      <li class="reveal"><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Installer herunterladen, starten, Sprache wählen. Zeigt Windows „Der Computer wurde geschützt“, auf <b>Weitere Informationen → Trotzdem ausführen</b> klicken.</span><span lang="en">Download the installer, run it and pick your language. If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Scannen</span><span lang="en">Scan</span></h3><p><span lang="de">ShellScrub prüft dein System und zeigt den Clean-Score, gefundene Bloatware und was schon eingestellt ist.</span><span lang="en">ShellScrub scans your system and shows the clean score, bloatware found and what is already set.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Auswählen</span><span lang="en">Select</span></h3><p><span lang="de"><b>Empfohlene auswählen</b> für eine sichere Grundauswahl – oder selbst Tweaks und Apps wählen. <b>Röntgenblick</b> zeigt, was genau passiert.</span><span lang="en"><b>Select recommended</b> for a safe default – or pick tweaks and apps yourself. <b>X-ray</b> shows exactly what happens.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Prüfen &amp; anwenden</span><span lang="en">Review &amp; apply</span></h3><p><span lang="de">Unten auf <b>Prüfen &amp; anwenden</b>. Mit Wiederherstellungspunkt (empfohlen) und Live-Fortschritt.</span><span lang="en">Click <b>Review &amp; apply</b> at the bottom. With a restore point (recommended) and live progress.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Bestätigen</span><span lang="en">Confirm</span></h3><p><span lang="de">Während der Probezeit kurz prüfen, ob alles läuft, dann <b>Alles gut – behalten</b>. Sonst wird alles automatisch zurückgesetzt.</span><span lang="en">During probation check that everything works, then <b>All good – keep</b>. Otherwise everything is reverted automatically.</span></p></li>
+      <li class="reveal"><h3><span lang="de">Wächter einschalten</span><span lang="en">Turn on Guardian</span></h3><p><span lang="de">Unter <b>Wächter</b> „Bei der Anmeldung automatisch prüfen“ aktivieren – ShellScrub meldet sich nur, wenn Windows etwas zurückgestellt hat.</span><span lang="en">Under <b>Guardian</b> enable “Check automatically at sign-in” – ShellScrub only shows up when Windows changed something back.</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sicherheit">
+  <div class="wrap">
+    <div class="kicker"><span lang="de">Sicherheit &amp; Datenschutz</span><span lang="en">Security &amp; privacy</span></div>
+    <h2><span lang="de">Gebaut, um dir zu vertrauen.</span><span lang="en">Built to be trusted.</span></h2>
+    <p class="sub"><span lang="de">ShellScrub läuft mit Administratorrechten. Deshalb ist Sicherheit von Anfang an eingeplant und geprüft.</span><span lang="en">ShellScrub runs with administrator rights. That is why security is planned and checked from the start.</span></p>
+    <div class="cmp">
+      <div class="card in reveal"><h3><span lang="de">Was ShellScrub tut</span><span lang="en">What ShellScrub does</span></h3><ul>
+        <li><span lang="de">Sichert jeden Wert, bevor er geändert wird</span><span lang="en">Backs up every value before changing it</span></li>
+        <li><span lang="de">Legt auf Wunsch einen Windows-Wiederherstellungspunkt an</span><span lang="en">Creates a Windows restore point on request</span></li>
+        <li><span lang="de">Schützt seine Daten: Zugriff nur für Administratoren</span><span lang="en">Protects its data: administrators only</span></li>
+        <li><span lang="de">Macht nur Aktionen aus dem eingebauten Katalog rückgängig</span><span lang="en">Only undoes actions from the built-in catalog</span></li>
+        <li><span lang="de">Ist komplett Open Source (MIT)</span><span lang="en">Is fully open source (MIT)</span></li>
+      </ul></div>
+      <div class="card out reveal"><h3><span lang="de">Was ShellScrub nie tut</span><span lang="en">What ShellScrub never does</span></h3><ul>
+        <li><span lang="de">Daten sammeln oder senden</span><span lang="en">Collect or send data</span></li>
+        <li><span lang="de">Werbung zeigen</span><span lang="en">Show ads</span></li>
+        <li><span lang="de">Eine Internetverbindung aufbauen</span><span lang="en">Connect to the internet</span></li>
+        <li><span lang="de">Ein Konto verlangen</span><span lang="en">Require an account</span></li>
+        <li><span lang="de">Ohne Rückfrage etwas ändern</span><span lang="en">Change anything without asking</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="kicker">Download</div>
+    <h2><span lang="de">Kostenlos. Für immer.</span><span lang="en">Free. Forever.</span></h2>
+    <div class="dl">
+      <div class="dl-card reveal">
+        <h3>ShellScrub 1.0</h3>
+        <p style="margin:0;color:var(--muted)"><span lang="de">Windows 10 und 11 · 64 und 32 Bit · 10 Sprachen</span><span lang="en">Windows 10 and 11 · 64 and 32 bit · 10 languages</span></p>
+        <div class="dlbtns">
+          <a class="btn btn-primary" href="https://github.com/RootShellDev/shellscrub/releases/latest/download/ShellScrub-Setup-1.0.0-64bit.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span lang="de">Installer 64 Bit</span><span lang="en">Installer 64-bit</span></a>
+          <a class="btn btn-ghost" href="https://github.com/RootShellDev/shellscrub/releases/latest/download/ShellScrub-Setup-1.0.0-32bit.exe"><span lang="de">Installer 32 Bit</span><span lang="en">Installer 32-bit</span></a>
+          <a class="btn btn-ghost" href="https://github.com/RootShellDev/shellscrub/releases/latest"><span lang="de">Alle Downloads &amp; Prüfsummen</span><span lang="en">All downloads &amp; checksums</span></a>
+        </div>
+        <p class="note" style="margin:1.4rem 0 0"><span lang="de">Neue Programme zeigt Windows SmartScreen oft mit einer Warnung an. Klicke dann auf „Weitere Informationen“ → „Trotzdem ausführen“. Die SHA-256-Prüfsummen findest du beim Release.</span><span lang="en">Windows SmartScreen often warns about new programs. Click “More info” → “Run anyway”. SHA-256 checksums are listed with the release.</span></p>
+      </div>
+      <ul class="req">
+        <li><b>System</b><span lang="de">Windows 10 (1809+) oder Windows 11, 64 oder 32 Bit</span><span lang="en">Windows 10 (1809+) or Windows 11, 64 or 32 bit</span></li>
+        <li><b><span lang="de">Rechte</span><span lang="en">Rights</span></b><span lang="de">Administrator</span><span lang="en">Administrator</span></li>
+        <li><b>WebView2</b><span lang="de">bei Windows 11 vorinstalliert, sonst automatisch</span><span lang="en">preinstalled on Windows 11, otherwise automatic</span></li>
+        <li><b><span lang="de">Größe</span><span lang="en">Size</span></b><span lang="de">ca. 2 MB</span><span lang="en">about 2 MB</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2><span lang="de">Häufige Fragen</span><span lang="en">Frequently asked</span></h2>
+    <div class="faq">
+      <details><summary><span lang="de">Mein Virenscanner warnt. Ist ShellScrub gefährlich?</span><span lang="en">My antivirus warns me. Is ShellScrub dangerous?</span></summary><p><span lang="de">Nein. Neue Programme, die Systemeinstellungen ändern, werden oft vorsorglich gemeldet. Der gesamte Code ist auf GitHub einsehbar, und die Prüfsummen stehen beim Release.</span><span lang="en">No. New programs that change system settings are often flagged as a precaution. All code is public on GitHub and checksums are listed with the release.</span></p></details>
+      <details><summary><span lang="de">Wie mache ich Änderungen rückgängig?</span><span lang="en">How do I undo changes?</span></summary><p><span lang="de">Unter „Verlauf &amp; Rückgängig“ steht jeder Durchlauf. Ein Klick auf „Rückgängig“ stellt die vorherigen Werte exakt wieder her. Zusätzlich gibt es den Windows-Wiederherstellungspunkt.</span><span lang="en">“History &amp; undo” lists every run. One click on “Undo” restores the previous values exactly. There is also the Windows restore point.</span></p></details>
+      <details><summary><span lang="de">Bekomme ich entfernte Apps zurück?</span><span lang="en">Can I get removed apps back?</span></summary><p><span lang="de">Ja. Nach dem Rückgängigmachen zeigt ShellScrub Links zum Microsoft Store; du kannst die App auch direkt im Store suchen.</span><span lang="en">Yes. After undoing, ShellScrub shows Microsoft Store links; you can also search the Store directly.</span></p></details>
+      <details><summary><span lang="de">Funktioniert ShellScrub unter Windows 10?</span><span lang="en">Does it work on Windows 10?</span></summary><p><span lang="de">Ja. Tweaks, die es nur unter Windows 11 gibt, werden automatisch als „nicht verfügbar“ markiert.</span><span lang="en">Yes. Tweaks that only exist on Windows 11 are automatically marked as “not available”.</span></p></details>
+      <details><summary><span lang="de">Was unterscheidet ShellScrub von anderen Debloatern?</span><span lang="en">How is ShellScrub different from other debloaters?</span></summary><p><span lang="de">Wächter, Probezeit, Wirkungsbericht und Röntgenblick: ShellScrub zeigt vorher, was passiert, sichert alles, misst die Wirkung und passt auf, dass Windows-Updates deine Einstellungen nicht heimlich zurücksetzen.</span><span lang="en">Guardian, probation, impact report and X-ray: ShellScrub shows what will happen, backs everything up, measures the effect and makes sure Windows updates don't quietly reset your settings.</span></p></details>
+      <details><summary><span lang="de">Kostet ShellScrub etwas?</span><span lang="en">Does ShellScrub cost anything?</span></summary><p><span lang="de">Nein. ShellScrub ist kostenlos und Open Source unter MIT-Lizenz – ohne Werbung, ohne Konto, ohne Datensammelei.</span><span lang="en">No. ShellScrub is free and open source under the MIT license – no ads, no account, no data collection.</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">#<span class="cursor">_</span> RootShellDev</span>
+    <span>© 2026 RootShellDev</span>
+    <nav aria-label="Rechtliches"><a href="/impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a><a href="/datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a><a href="https://github.com/RootShellDev/shellscrub" rel="noopener">GitHub</a><a href="mailto:rootshelldev@donkload.org"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></nav>
+  </div>
+  <div class="wrap" style="margin-top:1rem;font-size:.8rem"><span lang="de">Windows ist eine Marke der Microsoft Corporation. Dieses Projekt steht in keiner Verbindung zu Microsoft.</span><span lang="en">Windows is a trademark of Microsoft Corporation. This project is not affiliated with Microsoft.</span></div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    document.querySelectorAll('[data-alt-de]').forEach(function (i) { i.alt = i.getAttribute('data-alt-' + l); });
+    try { localStorage.setItem('rsd-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('rsd-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || 'de').slice(0, 2) === 'de' ? 'de' : 'en'));
+  document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
