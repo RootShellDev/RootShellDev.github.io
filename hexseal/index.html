@@ -6,9 +6,9 @@
 <title>HexSeal – Post-Quanten-Verschlüsselung | RootShellDev</title>
 <meta property="og:url" content="https://rootshelldev.org/hexseal/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="HexSeal verschlüsselt Dateien, Ordner und Bilder mit Argon2id, XChaCha20-Poly1305 und ML-KEM-1024 + X25519. Kostenlos, Open Source, für Windows.">
+<meta name="description" content="HexSeal verschlüsselt Dateien, Ordner, Bilder und ganze Tresor-Laufwerke mit Argon2id, XChaCha20-Poly1305 und ML-KEM-1024 + X25519. Kostenlos, Open Source, für Windows.">
 <meta property="og:title" content="HexSeal – Post-Quantum Encryption">
-<meta property="og:description" content="Encrypt files, folders and images with post-quantum key exchange. Free and open source for Windows.">
+<meta property="og:description" content="Encrypt files, folders, images and vault drives with post-quantum key exchange. Free and open source for Windows.">
 <meta property="og:image" content="https://rootshelldev.org/hexseal/assets/og.png">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <style>
@@ -92,8 +92,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <div class="pill">ML-KEM-1024 · FIPS 203 · <span data-l="de">Post-Quanten</span><span data-l="en">Post-quantum</span></div>
   <h1 data-l="de">Deine Dateien. <span>Quantensicher versiegelt.</span></h1>
   <h1 data-l="en">Your files. <span>Sealed for the quantum era.</span></h1>
-  <p class="lead" data-l="de">HexSeal verschlüsselt Dateien, Ordner und Bilder mit Argon2id, XChaCha20-Poly1305 und hybridem ML-KEM-1024 + X25519 – manipulationssicher, kostenlos und Open Source.</p>
-  <p class="lead" data-l="en">HexSeal encrypts files, folders and images with Argon2id, XChaCha20-Poly1305 and hybrid ML-KEM-1024 + X25519 – tamper-proof, free and open source.</p>
+  <p class="lead" data-l="de">HexSeal verschlüsselt Dateien, Ordner, Bilder und ganze Tresor-Laufwerke mit Argon2id, XChaCha20-Poly1305 und hybridem ML-KEM-1024 + X25519 – manipulationssicher, kostenlos und Open Source.</p>
+  <p class="lead" data-l="en">HexSeal encrypts files, folders, images and entire vault drives with Argon2id, XChaCha20-Poly1305 and hybrid ML-KEM-1024 + X25519 – tamper-proof, free and open source.</p>
   <div class="cta">
     <a class="btn p" href="#download">⬇ <span data-l="de">Für Windows herunterladen</span><span data-l="en">Download for Windows</span></a>
     <a class="btn" href="https://github.com/RootShellDev/hexseal"><span data-l="de">Quellcode auf GitHub</span><span data-l="en">Source on GitHub</span></a>
@@ -104,8 +104,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section id="features"><div class="wrap">
   <h2 data-l="de">Alles, was Verschlüsselung heute braucht</h2><h2 data-l="en">Everything encryption needs today</h2>
-  <p class="sub" data-l="de">Gebaut auf geprüften RustCrypto-Bibliotheken – keine selbst erfundene Kryptografie, keine Telemetrie, kein Netzwerkzugriff.</p>
-  <p class="sub" data-l="en">Built on audited RustCrypto libraries – no home-made cryptography, no telemetry, no network access.</p>
+  <p class="sub" data-l="de">Gebaut auf geprüften RustCrypto-Bibliotheken – keine selbst erfundene Kryptografie, keine Telemetrie. Ins Netz geht HexSeal nur für die abschaltbare Update-Prüfung.</p>
+  <p class="sub" data-l="en">Built on audited RustCrypto libraries – no home-made cryptography, no telemetry. HexSeal only goes online for the optional update check.</p>
   <div class="grid">
     <div class="card"><div class="ic">⚛</div><h3 data-l="de">Post-Quanten-Teilen</h3><h3 data-l="en">Post-quantum sharing</h3><p data-l="de">Verschlüssle für öffentliche Schlüssel deiner Kontakte – ohne je ein Passwort auszutauschen. Hybrid aus ML-KEM-1024 und X25519.</p><p data-l="en">Encrypt for your contacts' public keys without ever sharing a password. Hybrid ML-KEM-1024 and X25519.</p></div>
     <div class="card"><div class="ic">✓</div><h3 data-l="de">Manipulationssicher</h3><h3 data-l="en">Tamper-proof</h3><p data-l="de">Jeder 1-MiB-Block ist authentifiziert. Ein einziges verändertes Bit wird erkannt – Klartext wird erst nach der Prüfung geschrieben.</p><p data-l="en">Every 1 MiB chunk is authenticated. A single flipped bit is detected – plaintext is written only after verification.</p></div>
@@ -113,13 +113,16 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <div class="card"><div class="ic">⧉</div><h3 data-l="de">Kaskaden-Modus</h3><h3 data-l="en">Cascade mode</h3><p data-l="de">AES-256-GCM und XChaCha20-Poly1305 hintereinander – sicher, selbst wenn ein Verfahren gebrochen wird.</p><p data-l="en">AES-256-GCM and XChaCha20-Poly1305 in sequence – secure even if one cipher is broken.</p></div>
     <div class="card"><div class="ic">📁</div><h3 data-l="de">Ordner &amp; Bilder</h3><h3 data-l="en">Folders &amp; images</h3><p data-l="de">Ganze Ordner werden zu einer Datei – Namen und Struktur bleiben verborgen. Rechtsklick im Explorer genügt.</p><p data-l="en">Entire folders become one file – names and structure stay hidden. Just right-click in Explorer.</p></div>
     <div class="card"><div class="ic">🗑</div><h3 data-l="de">Schredder</h3><h3 data-l="en">Shredder</h3><p data-l="de">Originale nach geprüfter Verschlüsselung mit 1, 3 oder 7 Durchläufen überschreiben und löschen.</p><p data-l="en">Overwrite and delete originals after verified encryption with 1, 3 or 7 passes.</p></div>
+    <div class="card"><div class="ic">💽</div><h3 data-l="de">Tresore als Laufwerk</h3><h3 data-l="en">Vaults as drives</h3><p data-l="de">Verschlüsselte <code>.hxv</code>-Container erscheinen im Explorer mit eigenem Laufwerksbuchstaben – NTFS oder exFAT, ganz ohne Zusatztreiber.</p><p data-l="en">Encrypted <code>.hxv</code> containers appear in Explorer with their own drive letter – NTFS or exFAT, no extra driver needed.</p></div>
+    <div class="card"><div class="ic">◐</div><h3 data-l="de">Versteckte Volumes</h3><h3 data-l="en">Hidden volumes</h3><p data-l="de">Ein zweiter Tresor im Tresor mit eigenem Passwort – ohne dieses Passwort nicht nachweisbar. Schutzmodus gegen versehentliches Überschreiben.</p><p data-l="en">A second vault inside the vault with its own password – its existence cannot be proven without it. Protection mode prevents accidental overwrites.</p></div>
+    <div class="card"><div class="ic">⟳</div><h3 data-l="de">Signierte Updates</h3><h3 data-l="en">Signed updates</h3><p data-l="de">HexSeal hält sich selbst aktuell. Jedes Update wird vor der Installation mit der Signatur von RootShellDev geprüft. Dazu eine BitLocker-Übersicht für alle Laufwerke.</p><p data-l="en">HexSeal keeps itself up to date. Every update is verified against RootShellDev's signature before installing. Plus a BitLocker overview for all drives.</p></div>
   </div>
 </div></section>
 
 <section id="compare"><div class="wrap">
   <h2 data-l="de">HexSeal und VeraCrypt</h2><h2 data-l="en">HexSeal and VeraCrypt</h2>
-  <p class="sub" data-l="de">VeraCrypt ist hervorragend für Festplatten-Verschlüsselung. HexSeal schützt und teilt einzelne Dateien und Ordner – mit Funktionen, die VeraCrypt nicht hat.</p>
-  <p class="sub" data-l="en">VeraCrypt is excellent for disk encryption. HexSeal protects and shares individual files and folders – with features VeraCrypt does not have.</p>
+  <p class="sub" data-l="de">VeraCrypt ist hervorragend für Festplatten-Verschlüsselung. HexSeal bietet Tresore und versteckte Volumes ebenso – und schützt und teilt dazu einzelne Dateien und Ordner mit Funktionen, die VeraCrypt nicht hat.</p>
+  <p class="sub" data-l="en">VeraCrypt is excellent for disk encryption. HexSeal offers vaults and hidden volumes too – and protects and shares individual files and folders with features VeraCrypt does not have.</p>
   <table>
     <tr><th></th><th>HexSeal</th><th>VeraCrypt</th></tr>
     <tr><td data-l="de">Erkennt Manipulation (AEAD)</td><td data-l="en">Detects tampering (AEAD)</td><td class="y">✓</td><td class="n">✗</td></tr>
@@ -127,7 +130,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <tr><td data-l="de">Argon2id-Passwortableitung</td><td data-l="en">Argon2id password hashing</td><td class="y">✓</td><td class="y">✓</td></tr>
     <tr><td data-l="de">Dateien/Ordner ohne Container</td><td data-l="en">Files/folders without containers</td><td class="y">✓</td><td class="n">✗</td></tr>
     <tr><td data-l="de">Verschlüsselungs-Kaskaden</td><td data-l="en">Cipher cascades</td><td class="y">✓</td><td class="y">✓</td></tr>
-    <tr><td data-l="de">Systemlaufwerk, versteckte Volumes</td><td data-l="en">System drive, hidden volumes</td><td class="n">✗</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Container als Laufwerk</td><td data-l="en">Containers as drives</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Versteckte Volumes</td><td data-l="en">Hidden volumes</td><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><td data-l="de">Signierte automatische Updates</td><td data-l="en">Signed automatic updates</td><td class="y">✓</td><td class="n">✗</td></tr>
+    <tr><td data-l="de">Systemlaufwerk verschlüsseln</td><td data-l="en">System drive encryption</td><td class="w">BitLocker</td><td class="y">✓</td></tr>
     <tr><td data-l="de">Unabhängiges Audit</td><td data-l="en">Independent audit</td><td class="w">⏳</td><td class="y">✓</td></tr>
   </table>
 </div></section>
@@ -151,7 +157,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <ol class="steps">
     <li data-l="de">Installer herunterladen, starten und Sprache wählen.</li><li data-l="en">Download the installer, run it and pick your language.</li>
     <li data-l="de">Rechtsklick auf Datei oder Ordner → <b>Mit HexSeal verschlüsseln</b>.</li><li data-l="en">Right-click a file or folder → <b>Encrypt with HexSeal</b>.</li>
-    <li data-l="de">Zum Öffnen einfach doppelt auf die <code>.hxs</code>-Datei klicken.</li><li data-l="en">To open, just double-click the <code>.hxs</code> file.</li>
+    <li data-l="de">Zum Öffnen doppelt auf die <code>.hxs</code>-Datei klicken – oder einen <code>.hxv</code>-Tresor als Laufwerk einbinden.</li><li data-l="en">To open, double-click the <code>.hxs</code> file – or mount a <code>.hxv</code> vault as a drive.</li>
   </ol>
 </div></section>
 </main>
